@@ -165,6 +165,22 @@ class RecipeAPI(
             val loadedRecipes =
                 serializer.read(Array<Recipe>::class.java)
 
+            require(loadedRecipes.all { recipe ->
+                isValidRecipe(recipe) &&
+                        recipe.id >= 0 &&
+                        recipe.id < Int.MAX_VALUE &&
+                        potionAPI.isValidId(recipe.potionId) &&
+                        recipe.ingredients.all { ingredient ->
+                            ingredientAPI.isValidId(ingredient.ingredientId)
+                        }
+            }) { "Invalid recipe data or references." }
+
+            require(loadedRecipes.distinctBy { recipe ->
+                recipe.id
+            }.size == loadedRecipes.size) {
+                "Duplicate recipe IDs."
+            }
+
             recipes = loadedRecipes.toCollection(ArrayList())
 
             lastId = (recipes.maxOfOrNull { recipe ->

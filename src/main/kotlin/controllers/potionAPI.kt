@@ -90,6 +90,18 @@ class PotionAPI(private val serializer: Serializer? = null) {
             val loadedPotions =
                 serializer.read(Array<Potion>::class.java)
 
+            require(loadedPotions.all { potion ->
+                isValidPotion(potion) &&
+                        potion.id >= 0 &&
+                        potion.id < Int.MAX_VALUE
+            }) { "Invalid potion data." }
+
+            require(loadedPotions.distinctBy { potion ->
+                potion.id
+            }.size == loadedPotions.size) {
+                "Duplicate potion IDs."
+            }
+
             potions = loadedPotions.toCollection(ArrayList())
 
             lastId = (potions.maxOfOrNull { potion ->

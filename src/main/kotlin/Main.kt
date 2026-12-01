@@ -1,15 +1,18 @@
 package ie.setu
+
 import ie.setu.menus.runIngredientMenu
 import ie.setu.menus.runPotionMenu
 import ie.setu.menus.runRecipeMenu
 import ie.setu.menus.runInventoryMenu
+import ie.setu.menus.ingredientAPI
+import ie.setu.menus.potionAPI
+import ie.setu.menus.recipeAPI
 
 fun main() {
     var option: Int
 
     do {
         mainMenu()
-
         print("Enter your choice: ")
         option = readln().toIntOrNull() ?: -1
 
@@ -18,8 +21,10 @@ fun main() {
             2 -> runPotionMenu()
             3 -> runRecipeMenu()
             4 -> runInventoryMenu()
+            5 -> saveData()
+            6 -> loadData()
             0 -> println("Goodbye!")
-       else -> println("Invalid option. Please try again.")
+            else -> println("Invalid option. Please try again.")
         }
     } while (option != 0)
 }
@@ -33,8 +38,34 @@ fun mainMenu() {
         2. Manage Potions
         3. Manage Recipes
         4. Inventory and Crafting
+        5. Save Data
+        6. Load Data
 
         0. Exit
         ==============================
     """.trimIndent())
+}
+
+private fun saveData() {
+    try {
+        ingredientAPI.store()
+        potionAPI.store()
+        recipeAPI.store()
+
+        println("Data saved successfully.")
+    } catch (e: Exception) {
+        println("Error saving data: ${e.message}")
+    }
+}
+
+private fun loadData() {
+    try {
+        ingredientAPI.load()
+        potionAPI.load()
+        recipeAPI.load()
+
+        println("Data loaded successfully.")
+    } catch (e: Exception) {
+        println("Error loading data: ${e.message}")
+    }
 }

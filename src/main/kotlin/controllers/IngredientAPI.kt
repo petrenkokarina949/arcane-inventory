@@ -85,6 +85,18 @@ class IngredientAPI(private val serializer: Serializer? = null) {
             val loadedIngredients =
                 serializer.read(Array<Ingredient>::class.java)
 
+            require(loadedIngredients.all { ingredient ->
+                isValidIngredient(ingredient) &&
+                        ingredient.id >= 0 &&
+                        ingredient.id < Int.MAX_VALUE
+            }) { "Invalid ingredient data." }
+
+            require(loadedIngredients.distinctBy { ingredient ->
+                ingredient.id
+            }.size == loadedIngredients.size) {
+                "Duplicate ingredient IDs."
+            }
+
             ingredients = loadedIngredients.toCollection(ArrayList())
 
             lastId = (ingredients.maxOfOrNull { ingredient ->
