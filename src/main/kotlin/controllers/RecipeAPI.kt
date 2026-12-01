@@ -4,9 +4,11 @@ import ie.setu.models.Recipe
 import ie.setu.models.RecipeIngredient
 import ie.setu.utils.isValidRecipe
 import ie.setu.utils.isValidRecipeQuantity
+import ie.setu.persistence.Serializer
 class RecipeAPI(
     private val ingredientAPI: IngredientAPI,
-    private val potionAPI: PotionAPI
+    private val potionAPI: PotionAPI,
+    private val serializer: Serializer? = null
 ) {
 
     private var recipes = ArrayList<Recipe>()
@@ -152,6 +154,22 @@ class RecipeAPI(
     fun isPotionUsed(potionId: Int): Boolean {
         return recipes.any { recipe ->
             recipe.potionId == potionId
+        }
+    }
+    fun store() {
+        serializer?.write(recipes)
+    }
+
+    fun load() {
+        if (serializer != null) {
+            val loadedRecipes =
+                serializer.read(Array<Recipe>::class.java)
+
+            recipes = loadedRecipes.toCollection(ArrayList())
+
+            lastId = (recipes.maxOfOrNull { recipe ->
+                recipe.id
+            } ?: -1) + 1
         }
     }
 }
