@@ -109,4 +109,25 @@ class PotionAPI(private val serializer: Serializer? = null) {
             } ?: -1) + 1
         }
     }
+    fun filterByCategory(category: String): String {
+        return potions.filter { potion ->
+            potion.category.equals(category, ignoreCase = true)
+        }.joinToString("\n") { potion ->
+            "${potion.id}: ${potion.name} | " +
+                    "${potion.category} | ${potion.rarity} | " +
+                    "Quantity: ${potion.quantity} | " +
+                    "Price: ${formatPrice(potion.price)}"
+        }.ifEmpty { "No potions found in this category" }
+    }
+
+    fun filterByRarity(rarity: String): String {
+        return potions.filter { potion ->
+            potion.rarity.equals(rarity, ignoreCase = true)
+        }.joinToString("\n") { potion ->
+            "${potion.id}: ${potion.name} | " +
+                    "${potion.category} | ${potion.rarity} | " +
+                    "Quantity: ${potion.quantity} | " +
+                    "Price: ${formatPrice(potion.price)}"
+        }.ifEmpty { "No potions found with this rarity" }
+    }
 }
