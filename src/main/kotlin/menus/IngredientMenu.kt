@@ -21,7 +21,8 @@ fun runIngredientMenu() {
             4. Update Ingredient
             5. Delete Ingredient
             6. View Ingredient Details
-
+            7. Filter Ingredients by Category
+            8. Filter Ingredients by Rarity
             0. Back to Main Menu
             ==============================
         """.trimIndent())
@@ -36,6 +37,8 @@ fun runIngredientMenu() {
             4 -> updateIngredient()
             5 -> deleteIngredient()
             6 -> viewIngredientDetails()
+            7 -> filterIngredientsByCategory()
+            8 -> filterIngredientsByRarity()
             0 -> println("Returning to main menu...")
             else -> println("Invalid option. Please try again.")
         }
@@ -248,4 +251,15 @@ private fun viewIngredientDetails() {
     } else {
         println("Ingredient not found.")
     }
+}
+private fun filterIngredientsByCategory() {
+    println("========== FILTER BY CATEGORY ==========")
+    val category = selectCategory()
+    println(ingredientAPI.filterByCategory(category))
+}
+
+private fun filterIngredientsByRarity() {
+    println("========== FILTER BY RARITY ==========")
+    val rarity = selectRarity()
+    println(ingredientAPI.filterByRarity(rarity))
 }

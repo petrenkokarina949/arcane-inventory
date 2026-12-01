@@ -21,6 +21,8 @@ fun runPotionMenu() {
         println("4. Update Potion")
         println("5. Delete Potion")
         println("6. View Potion Details")
+        println("7. Filter Potions by Category")
+        println("8. Filter Potions by Rarity")
         println()
         println("0. Back to Main Menu")
         println("==============================")
@@ -35,6 +37,8 @@ fun runPotionMenu() {
             4 -> updatePotion()
             5 -> deletePotion()
             6 -> viewPotionDetails()
+            7 -> filterPotionsByCategory()
+            8 -> filterPotionsByRarity()
             0 -> println("Returning to main menu...")
             else -> println("Invalid option. Please try again.")
         }
@@ -246,4 +250,15 @@ private fun selectPotionRarity(): String {
     }
 
     return rarities[choice - 1]
+}
+private fun filterPotionsByCategory() {
+    println("========== FILTER BY CATEGORY ==========")
+    val category = selectPotionCategory()
+    println(potionAPI.filterByCategory(category))
+}
+
+private fun filterPotionsByRarity() {
+    println("========== FILTER BY RARITY ==========")
+    val rarity = selectPotionRarity()
+    println(potionAPI.filterByRarity(rarity))
 }

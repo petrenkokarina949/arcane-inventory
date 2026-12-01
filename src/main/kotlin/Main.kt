@@ -7,6 +7,7 @@ import ie.setu.menus.runInventoryMenu
 import ie.setu.menus.ingredientAPI
 import ie.setu.menus.potionAPI
 import ie.setu.menus.recipeAPI
+import ie.setu.menus.runReportsMenu
 
 fun main() {
     var option: Int
@@ -23,6 +24,7 @@ fun main() {
             4 -> runInventoryMenu()
             5 -> saveData()
             6 -> loadData()
+            7 -> runReportsMenu()
             0 -> println("Goodbye!")
             else -> println("Invalid option. Please try again.")
         }
@@ -40,6 +42,7 @@ fun mainMenu() {
         4. Inventory and Crafting
         5. Save Data
         6. Load Data
+        7. Reports
 
         0. Exit
         ==============================

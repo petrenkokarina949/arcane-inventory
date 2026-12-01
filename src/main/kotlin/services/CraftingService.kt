@@ -91,4 +91,22 @@ class CraftingService(
 
         return true
     }
+    fun listCraftablePotions(): String {
+        return recipeAPI.getAllRecipes().filter { recipe ->
+            canCraft(recipe.id)
+        }.joinToString("\n") { recipe ->
+            val potion = potionAPI.findPotion(recipe.potionId)
+
+            "${recipe.id}: ${recipe.name} | " +
+                    "Potion: ${potion?.name}"
+        }.ifEmpty { "No craftable potions found" }
+    }
+    fun listUnavailableRecipes(): String {
+        return recipeAPI.getAllRecipes().filter { recipe ->
+            !canCraft(recipe.id)
+        }.joinToString("\n") { recipe ->
+            "${recipe.id}: ${recipe.name} | " +
+                    getCraftingError(recipe.id)
+        }.ifEmpty { "No unavailable recipes found" }
+    }
 }
