@@ -138,4 +138,9 @@ class PotionAPI(private val serializer: Serializer? = null) {
                     "Quantity: ${potion.quantity}"
         }.ifEmpty { "No low stock potions found" }
     }
+    fun totalInventoryValue(): Double {
+        return potions.sumOf { potion ->
+            potion.quantity * potion.price
+        }
+    }
 }

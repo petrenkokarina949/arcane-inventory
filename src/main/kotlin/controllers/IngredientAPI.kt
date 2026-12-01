@@ -133,4 +133,9 @@ class IngredientAPI(private val serializer: Serializer? = null) {
                     "Quantity: ${ingredient.quantity}"
         }.ifEmpty { "No low stock ingredients found" }
     }
+    fun totalInventoryValue(): Double {
+        return ingredients.sumOf { ingredient ->
+            ingredient.quantity * ingredient.price
+        }
+    }
 }

@@ -1,5 +1,6 @@
 package ie.setu.menus
 
+import ie.setu.utils.formatPrice
 fun runReportsMenu() {
     var option: Int
 
@@ -8,7 +9,7 @@ fun runReportsMenu() {
         println("           REPORTS")
         println("==============================")
         println("1. Low Stock Report")
-        println()
+        println("2. Inventory Value Report")
         println("0. Back to Main Menu")
         println("==============================")
 
@@ -17,6 +18,7 @@ fun runReportsMenu() {
 
         when (option) {
             1 -> lowStockReport()
+            2 -> inventoryValueReport()
             0 -> println("Returning to main menu...")
             else -> println("Invalid option. Please try again.")
         }
@@ -42,4 +44,16 @@ private fun lowStockReport() {
     println()
     println("----- LOW STOCK POTIONS -----")
     println(potionAPI.listLowStockPotions(threshold))
+}
+private fun inventoryValueReport() {
+    println("========== INVENTORY VALUE REPORT ==========")
+
+    val ingredientValue = ingredientAPI.totalInventoryValue()
+    val potionValue = potionAPI.totalInventoryValue()
+    val totalValue = ingredientValue + potionValue
+
+    println("Ingredient inventory value: ${formatPrice(ingredientValue)}")
+    println("Potion inventory value: ${formatPrice(potionValue)}")
+    println("--------------------------------------------")
+    println("Total inventory value: ${formatPrice(totalValue)}")
 }
