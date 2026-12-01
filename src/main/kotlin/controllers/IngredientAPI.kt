@@ -125,4 +125,12 @@ class IngredientAPI(private val serializer: Serializer? = null) {
                     "Price: ${formatPrice(ingredient.price)}"
         }.ifEmpty { "No ingredients found with this rarity" }
     }
+    fun listLowStockIngredients(threshold: Int): String {
+        return ingredients.filter { ingredient ->
+            ingredient.quantity <= threshold
+        }.joinToString("\n") { ingredient ->
+            "${ingredient.id}: ${ingredient.name} | " +
+                    "Quantity: ${ingredient.quantity}"
+        }.ifEmpty { "No low stock ingredients found" }
+    }
 }

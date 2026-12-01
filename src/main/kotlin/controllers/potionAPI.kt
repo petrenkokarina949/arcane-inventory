@@ -130,4 +130,12 @@ class PotionAPI(private val serializer: Serializer? = null) {
                     "Price: ${formatPrice(potion.price)}"
         }.ifEmpty { "No potions found with this rarity" }
     }
+    fun listLowStockPotions(threshold: Int): String {
+        return potions.filter { potion ->
+            potion.quantity <= threshold
+        }.joinToString("\n") { potion ->
+            "${potion.id}: ${potion.name} | " +
+                    "Quantity: ${potion.quantity}"
+        }.ifEmpty { "No low stock potions found" }
+    }
 }
