@@ -188,4 +188,7 @@ class RecipeAPI(
             } ?: -1) + 1
         }
     }
+    fun getAllRecipes(): List<Recipe> {
+        return recipes.toList()
+    }
 }

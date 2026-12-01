@@ -1,6 +1,10 @@
 package ie.setu.menus
 
 import ie.setu.utils.formatPrice
+import ie.setu.services.CraftingService
+
+private val reportCraftingService =
+    CraftingService(ingredientAPI, potionAPI, recipeAPI)
 fun runReportsMenu() {
     var option: Int
 
@@ -10,6 +14,7 @@ fun runReportsMenu() {
         println("==============================")
         println("1. Low Stock Report")
         println("2. Inventory Value Report")
+        println("3. Craftable Potions Report")
         println("0. Back to Main Menu")
         println("==============================")
 
@@ -19,6 +24,7 @@ fun runReportsMenu() {
         when (option) {
             1 -> lowStockReport()
             2 -> inventoryValueReport()
+            3 -> craftablePotionsReport()
             0 -> println("Returning to main menu...")
             else -> println("Invalid option. Please try again.")
         }
@@ -56,4 +62,15 @@ private fun inventoryValueReport() {
     println("Potion inventory value: ${formatPrice(potionValue)}")
     println("--------------------------------------------")
     println("Total inventory value: ${formatPrice(totalValue)}")
+}
+private fun craftablePotionsReport() {
+    println("========== CRAFTABLE POTIONS REPORT ==========")
+
+    println()
+    println("----- CRAFTABLE POTIONS -----")
+    println(reportCraftingService.listCraftablePotions())
+
+    println()
+    println("----- UNAVAILABLE RECIPES -----")
+    println(reportCraftingService.listUnavailableRecipes())
 }
