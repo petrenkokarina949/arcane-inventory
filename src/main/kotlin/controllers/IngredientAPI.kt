@@ -104,4 +104,25 @@ class IngredientAPI(private val serializer: Serializer? = null) {
             } ?: -1) + 1
         }
     }
+    fun filterByCategory(category: String): String {
+        return ingredients.filter { ingredient ->
+            ingredient.category.equals(category, ignoreCase = true)
+        }.joinToString("\n") { ingredient ->
+            "${ingredient.id}: ${ingredient.name} | " +
+                    "${ingredient.category} | ${ingredient.rarity} | " +
+                    "Quantity: ${ingredient.quantity} | " +
+                    "Price: ${formatPrice(ingredient.price)}"
+        }.ifEmpty { "No ingredients found in this category" }
+    }
+
+    fun filterByRarity(rarity: String): String {
+        return ingredients.filter { ingredient ->
+            ingredient.rarity.equals(rarity, ignoreCase = true)
+        }.joinToString("\n") { ingredient ->
+            "${ingredient.id}: ${ingredient.name} | " +
+                    "${ingredient.category} | ${ingredient.rarity} | " +
+                    "Quantity: ${ingredient.quantity} | " +
+                    "Price: ${formatPrice(ingredient.price)}"
+        }.ifEmpty { "No ingredients found with this rarity" }
+    }
 }
