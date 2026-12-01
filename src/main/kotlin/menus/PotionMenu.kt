@@ -3,8 +3,11 @@ package ie.setu.menus
 import ie.setu.controllers.PotionAPI
 import ie.setu.models.Potion
 import ie.setu.utils.*
+import ie.setu.persistence.JSONSerializer
+import java.io.File
 
-internal val potionAPI = PotionAPI()
+internal val potionAPI =
+    PotionAPI(JSONSerializer(File("potions.json")))
 fun runPotionMenu() {
     var option: Int
 

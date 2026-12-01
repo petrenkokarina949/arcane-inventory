@@ -3,8 +3,9 @@ package ie.setu.menus
 import ie.setu.controllers.IngredientAPI
 import ie.setu.models.Ingredient
 import ie.setu.utils.*
-
-internal val ingredientAPI = IngredientAPI()
+import ie.setu.persistence.JSONSerializer
+import java.io.File
+internal val ingredientAPI = IngredientAPI(JSONSerializer(File("ingredients.json")))
 
 fun runIngredientMenu() {
     var option: Int

@@ -3,7 +3,8 @@ package ie.setu.controllers
 import ie.setu.models.Ingredient
 import ie.setu.utils.isValidIngredient
 import ie.setu.utils.formatPrice
-class IngredientAPI {
+import ie.setu.persistence.Serializer
+class IngredientAPI(private val serializer: Serializer? = null) {
 
     private var ingredients = ArrayList<Ingredient>()
     private var lastId = 0
@@ -73,6 +74,34 @@ class IngredientAPI {
     fun delete(id: Int): Boolean {
         return ingredients.removeIf { ingredient ->
             ingredient.id == id
+        }
+    }
+    fun store() {
+        serializer?.write(ingredients)
+    }
+
+    fun load() {
+        if (serializer != null) {
+            val loadedIngredients =
+                serializer.read(Array<Ingredient>::class.java)
+
+            require(loadedIngredients.all { ingredient ->
+                isValidIngredient(ingredient) &&
+                        ingredient.id >= 0 &&
+                        ingredient.id < Int.MAX_VALUE
+            }) { "Invalid ingredient data." }
+
+            require(loadedIngredients.distinctBy { ingredient ->
+                ingredient.id
+            }.size == loadedIngredients.size) {
+                "Duplicate ingredient IDs."
+            }
+
+            ingredients = loadedIngredients.toCollection(ArrayList())
+
+            lastId = (ingredients.maxOfOrNull { ingredient ->
+                ingredient.id
+            } ?: -1) + 1
         }
     }
 }

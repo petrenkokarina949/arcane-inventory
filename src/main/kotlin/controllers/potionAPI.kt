@@ -3,8 +3,9 @@ package ie.setu.controllers
 import ie.setu.models.Potion
 import ie.setu.utils.formatPrice
 import ie.setu.utils.isValidPotion
+import ie.setu.persistence.Serializer
 
-class PotionAPI {
+class PotionAPI(private val serializer: Serializer? = null) {
 
     private var potions = ArrayList<Potion>()
     private var lastId = 0
@@ -79,5 +80,33 @@ class PotionAPI {
                     "Quantity: ${potion.quantity} | " +
                     "Price: ${formatPrice(potion.price)}"
         }.ifEmpty { "No matching potions found" }
+    }
+    fun store() {
+        serializer?.write(potions)
+    }
+
+    fun load() {
+        if (serializer != null) {
+            val loadedPotions =
+                serializer.read(Array<Potion>::class.java)
+
+            require(loadedPotions.all { potion ->
+                isValidPotion(potion) &&
+                        potion.id >= 0 &&
+                        potion.id < Int.MAX_VALUE
+            }) { "Invalid potion data." }
+
+            require(loadedPotions.distinctBy { potion ->
+                potion.id
+            }.size == loadedPotions.size) {
+                "Duplicate potion IDs."
+            }
+
+            potions = loadedPotions.toCollection(ArrayList())
+
+            lastId = (potions.maxOfOrNull { potion ->
+                potion.id
+            } ?: -1) + 1
+        }
     }
 }

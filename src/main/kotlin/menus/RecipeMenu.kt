@@ -4,8 +4,14 @@ import ie.setu.controllers.RecipeAPI
 import ie.setu.models.Recipe
 import ie.setu.utils.isValidName
 import ie.setu.utils.isValidRecipeQuantity
-internal val recipeAPI = RecipeAPI(ingredientAPI, potionAPI)
+import ie.setu.persistence.JSONSerializer
+import java.io.File
 
+internal val recipeAPI = RecipeAPI(
+    ingredientAPI,
+    potionAPI,
+    JSONSerializer(File("recipes.json"))
+)
 fun runRecipeMenu() {
     var option: Int
 
