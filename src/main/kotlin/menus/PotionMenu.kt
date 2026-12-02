@@ -12,20 +12,7 @@ fun runPotionMenu() {
     var option: Int
 
     do {
-        println("==============================")
-        println("      POTION MANAGEMENT")
-        println("==============================")
-        println("1. Add Potion")
-        println("2. List All Potions")
-        println("3. Search Potions")
-        println("4. Update Potion")
-        println("5. Delete Potion")
-        println("6. View Potion Details")
-        println("7. Filter Potions by Category")
-        println("8. Filter Potions by Rarity")
-        println()
-        println("0. Back to Main Menu")
-        println("==============================")
+        potionMenu()
 
         print("Enter your choice: ")
         option = readln().toIntOrNull() ?: -1
@@ -42,18 +29,29 @@ fun runPotionMenu() {
             0 -> println("Returning to main menu...")
             else -> println("Invalid option. Please try again.")
         }
+    } while (option != 0)
+}
 
-    } while (option != 0)}
+private fun potionMenu() {
+    println("""
+        ==============================
+              POTION MANAGEMENT
+        ==============================
+        1. Add Potion
+        2. List All Potions
+        3. Search Potions
+        4. Update Potion
+        5. Delete Potion
+        6. View Potion Details
+        7. Filter Potions by Category
+        8. Filter Potions by Rarity
+
+        0. Back to Main Menu
+        ==============================
+    """.trimIndent())
+}
 private fun readPotionDetails(): Potion {
-
-    print("Enter potion name: ")
-    var name = readln().trim()
-
-    while (!isValidName(name)) {
-        print("Invalid name. Try again: ")
-        name = readln().trim()
-    }
-
+    val name = readName("Enter potion name: ")
     val category = selectPotionCategory()
     val rarity = selectPotionRarity()
 
@@ -65,21 +63,8 @@ private fun readPotionDetails(): Potion {
         effect = readln().trim()
     }
 
-    print("Enter quantity: ")
-    var quantity = readln().toIntOrNull()
-
-    while (quantity == null || !isValidQuantity(quantity)) {
-        print("Invalid quantity. Try again: ")
-        quantity = readln().toIntOrNull()
-    }
-
-    print("Enter price: ")
-    var price = readln().toDoubleOrNull()
-
-    while (price == null || !isValidPrice(price)) {
-        print("Invalid price. Try again: ")
-        price = readln().toDoubleOrNull()
-    }
+    val quantity = readQuantity()
+    val price = readPrice()
 
     print("Enter description: ")
     val description = readln().trim()
@@ -218,38 +203,18 @@ private fun viewPotionDetails() {
     }
 }
 private fun selectPotionCategory(): String {
-    println("Select potion category:")
-
-    for (i in potionCategories.indices) {
-        println("${i + 1}. ${potionCategories[i]}")
-    }
-
-    print("Enter category number: ")
-    var choice = readln().toIntOrNull()
-
-    while (choice == null || choice !in 1..potionCategories.size) {
-        print("Invalid category. Try again: ")
-        choice = readln().toIntOrNull()
-    }
-
-    return potionCategories[choice - 1]
+    return selectOption(
+        potionCategories,
+        "Choose potion category:",
+        "category"
+    )
 }
 private fun selectPotionRarity(): String {
-    println("Select rarity:")
-
-    for (i in rarities.indices) {
-        println("${i + 1}. ${rarities[i]}")
-    }
-
-    print("Enter rarity number: ")
-    var choice = readln().toIntOrNull()
-
-    while (choice == null || choice !in 1..rarities.size) {
-        print("Invalid rarity. Try again: ")
-        choice = readln().toIntOrNull()
-    }
-
-    return rarities[choice - 1]
+    return selectOption(
+        rarities,
+        "Choose potion rarity:",
+        "rarity"
+    )
 }
 private fun filterPotionsByCategory() {
     println("========== FILTER BY CATEGORY ==========")

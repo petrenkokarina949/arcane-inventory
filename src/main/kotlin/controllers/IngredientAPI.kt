@@ -12,6 +12,12 @@ class IngredientAPI(private val serializer: Serializer? = null) {
     private fun getId(): Int {
         return lastId++
     }
+    private fun formatIngredient(ingredient: Ingredient): String {
+        return "${ingredient.id}: ${ingredient.name} | " +
+                "${ingredient.category} | ${ingredient.rarity} | " +
+                "Quantity: ${ingredient.quantity} | " +
+                "Price: ${formatPrice(ingredient.price)}"
+    }
 
     fun add(ingredient: Ingredient): Boolean {
         if (!isValidIngredient(ingredient)) {
@@ -29,10 +35,7 @@ class IngredientAPI(private val serializer: Serializer? = null) {
             "No ingredients stored"
         } else {
             ingredients.joinToString("\n") { ingredient ->
-                "${ingredient.id}: ${ingredient.name} | " +
-                        "${ingredient.category} | ${ingredient.rarity} | " +
-                        "Quantity: ${ingredient.quantity} | " +
-                        "Price: ${formatPrice(ingredient.price)}"
+                formatIngredient(ingredient)
             }
         }
     }
@@ -46,10 +49,7 @@ class IngredientAPI(private val serializer: Serializer? = null) {
         return ingredients.filter { ingredient ->
             ingredient.name.contains(searchString, ignoreCase = true)
         }.joinToString("\n") { ingredient ->
-            "${ingredient.id}: ${ingredient.name} | " +
-                    "${ingredient.category} | ${ingredient.rarity} | " +
-                    "Quantity: ${ingredient.quantity} | " +
-                    "Price: ${formatPrice(ingredient.price)}"
+            formatIngredient(ingredient)
         }.ifEmpty { "No matching ingredients found" }
     }
     fun update(id: Int, ingredient: Ingredient): Boolean {
@@ -108,10 +108,7 @@ class IngredientAPI(private val serializer: Serializer? = null) {
         return ingredients.filter { ingredient ->
             ingredient.category.equals(category, ignoreCase = true)
         }.joinToString("\n") { ingredient ->
-            "${ingredient.id}: ${ingredient.name} | " +
-                    "${ingredient.category} | ${ingredient.rarity} | " +
-                    "Quantity: ${ingredient.quantity} | " +
-                    "Price: ${formatPrice(ingredient.price)}"
+            formatIngredient(ingredient)
         }.ifEmpty { "No ingredients found in this category" }
     }
 
@@ -119,10 +116,7 @@ class IngredientAPI(private val serializer: Serializer? = null) {
         return ingredients.filter { ingredient ->
             ingredient.rarity.equals(rarity, ignoreCase = true)
         }.joinToString("\n") { ingredient ->
-            "${ingredient.id}: ${ingredient.name} | " +
-                    "${ingredient.category} | ${ingredient.rarity} | " +
-                    "Quantity: ${ingredient.quantity} | " +
-                    "Price: ${formatPrice(ingredient.price)}"
+            formatIngredient(ingredient)
         }.ifEmpty { "No ingredients found with this rarity" }
     }
     fun listLowStockIngredients(threshold: Int): String {

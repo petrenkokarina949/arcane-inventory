@@ -13,6 +13,12 @@ class PotionAPI(private val serializer: Serializer? = null) {
     private fun getId(): Int {
         return lastId++
     }
+    private fun formatPotion(potion: Potion): String {
+        return "${potion.id}: ${potion.name} | " +
+                "${potion.category} | ${potion.rarity} | " +
+                "Quantity: ${potion.quantity} | " +
+                "Price: ${formatPrice(potion.price)}"
+    }
 
     fun add(potion: Potion): Boolean {
         if (!isValidPotion(potion)) {
@@ -31,10 +37,7 @@ class PotionAPI(private val serializer: Serializer? = null) {
             "No potions stored"
         } else {
             potions.joinToString("\n") { potion ->
-                "${potion.id}: ${potion.name} | " +
-                        "${potion.category} | ${potion.rarity} | " +
-                        "Quantity: ${potion.quantity} | " +
-                        "Price: ${formatPrice(potion.price)}"
+                formatPotion(potion)
             }
         }
     }
@@ -75,10 +78,7 @@ class PotionAPI(private val serializer: Serializer? = null) {
         return potions.filter { potion ->
             potion.name.contains(searchString, ignoreCase = true)
         }.joinToString("\n") { potion ->
-            "${potion.id}: ${potion.name} | " +
-                    "${potion.category} | ${potion.rarity} | " +
-                    "Quantity: ${potion.quantity} | " +
-                    "Price: ${formatPrice(potion.price)}"
+            formatPotion(potion)
         }.ifEmpty { "No matching potions found" }
     }
     fun store() {
@@ -113,21 +113,14 @@ class PotionAPI(private val serializer: Serializer? = null) {
         return potions.filter { potion ->
             potion.category.equals(category, ignoreCase = true)
         }.joinToString("\n") { potion ->
-            "${potion.id}: ${potion.name} | " +
-                    "${potion.category} | ${potion.rarity} | " +
-                    "Quantity: ${potion.quantity} | " +
-                    "Price: ${formatPrice(potion.price)}"
+            formatPotion(potion)
         }.ifEmpty { "No potions found in this category" }
     }
-
     fun filterByRarity(rarity: String): String {
         return potions.filter { potion ->
             potion.rarity.equals(rarity, ignoreCase = true)
         }.joinToString("\n") { potion ->
-            "${potion.id}: ${potion.name} | " +
-                    "${potion.category} | ${potion.rarity} | " +
-                    "Quantity: ${potion.quantity} | " +
-                    "Price: ${formatPrice(potion.price)}"
+            formatPotion(potion)
         }.ifEmpty { "No potions found with this rarity" }
     }
     fun listLowStockPotions(threshold: Int): String {

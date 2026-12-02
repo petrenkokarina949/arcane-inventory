@@ -2,7 +2,7 @@ package ie.setu.menus
 
 import ie.setu.controllers.RecipeAPI
 import ie.setu.models.Recipe
-import ie.setu.utils.isValidName
+import ie.setu.utils.readName
 import ie.setu.utils.isValidRecipeQuantity
 import ie.setu.persistence.JSONSerializer
 import java.io.File
@@ -16,24 +16,7 @@ fun runRecipeMenu() {
     var option: Int
 
     do {
-        println("""
-            ==============================
-                 RECIPE MANAGEMENT
-            ==============================
-            1. Add Recipe
-            2. List All Recipes
-            3. Search Recipes
-            4. Update Recipe
-            5. Delete Recipe
-            6. View Recipe Details
-
-            7. Add Ingredient to Recipe
-            8. Update Ingredient Quantity
-            9. Remove Ingredient from Recipe
-
-            0. Back to Main Menu
-            ==============================
-        """.trimIndent())
+        recipeMenu()
 
         print("Enter your choice: ")
         option = readln().toIntOrNull() ?: -1
@@ -51,8 +34,28 @@ fun runRecipeMenu() {
             0 -> println("Returning to main menu...")
             else -> println("Invalid option. Please try again.")
         }
-
     } while (option != 0)
+}
+
+private fun recipeMenu() {
+    println("""
+        ==============================
+             RECIPE MANAGEMENT
+        ==============================
+        1. Add Recipe
+        2. List All Recipes
+        3. Search Recipes
+        4. Update Recipe
+        5. Delete Recipe
+        6. View Recipe Details
+
+        7. Add Ingredient to Recipe
+        8. Update Ingredient Quantity
+        9. Remove Ingredient from Recipe
+
+        0. Back to Main Menu
+        ==============================
+    """.trimIndent())
 }
 
 private fun readRecipeDetails(): Recipe? {
@@ -62,13 +65,7 @@ private fun readRecipeDetails(): Recipe? {
         return null
     }
 
-    print("Enter recipe name: ")
-    var name = readln().trim()
-
-    while (!isValidName(name)) {
-        print("Invalid name. Try again: ")
-        name = readln().trim()
-    }
+    val name = readName("Enter recipe name: ")
 
     println("Available potions:")
     println(potionAPI.listAllPotions())

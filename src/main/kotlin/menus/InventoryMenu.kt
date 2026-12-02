@@ -9,22 +9,13 @@ private val craftingService = CraftingService(
 )
 
 fun runInventoryMenu() {
-    var option: Int?
+    var option: Int
 
     do {
-        println("==============================")
-        println("    INVENTORY AND CRAFTING")
-        println("==============================")
-        println("1. View Ingredient Inventory")
-        println("2. View Potion Inventory")
-        println("3. View Available Recipes")
-        println("4. Craft Potion")
-        println()
-        println("0. Back to Main Menu")
-        println("==============================")
+        inventoryMenu()
 
         print("Enter your choice: ")
-        option = readln().toIntOrNull()
+        option = readln().toIntOrNull() ?: -1
 
         when (option) {
             1 -> viewIngredientInventory()
@@ -32,10 +23,24 @@ fun runInventoryMenu() {
             3 -> viewAvailableRecipes()
             4 -> craftPotion()
             0 -> println("Returning to main menu...")
-            else -> println("Invalid option.")
+            else -> println("Invalid option. Please try again.")
         }
-
     } while (option != 0)
+}
+
+private fun inventoryMenu() {
+    println("""
+        ==============================
+            INVENTORY AND CRAFTING
+        ==============================
+        1. View Ingredient Inventory
+        2. View Potion Inventory
+        3. View Available Recipes
+        4. Craft Potion
+
+        0. Back to Main Menu
+        ==============================
+    """.trimIndent())
 }
 
 private fun viewIngredientInventory() {
