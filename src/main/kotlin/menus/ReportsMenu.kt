@@ -1,22 +1,16 @@
 package ie.setu.menus
 
 import ie.setu.utils.formatPrice
-import ie.setu.services.CraftingService
+import ie.setu.utils.readQuantity
+import ie.setu.ApplicationContext.ingredientAPI
+import ie.setu.ApplicationContext.potionAPI
+import ie.setu.ApplicationContext.craftingService
 
-private val reportCraftingService =
-    CraftingService(ingredientAPI, potionAPI, recipeAPI)
 fun runReportsMenu() {
     var option: Int
 
     do {
-        println("==============================")
-        println("           REPORTS")
-        println("==============================")
-        println("1. Low Stock Report")
-        println("2. Inventory Value Report")
-        println("3. Craftable Potions Report")
-        println("0. Back to Main Menu")
-        println("==============================")
+        reportsMenu()
 
         print("Enter your choice: ")
         option = readln().toIntOrNull() ?: -1
@@ -28,20 +22,27 @@ fun runReportsMenu() {
             0 -> println("Returning to main menu...")
             else -> println("Invalid option. Please try again.")
         }
-
     } while (option != 0)
+}
+
+private fun reportsMenu() {
+    println("""
+        ==============================
+                   REPORTS
+        ==============================
+        1. Low Stock Report
+        2. Inventory Value Report
+        3. Craftable Potions Report
+
+        0. Back to Main Menu
+        ==============================
+    """.trimIndent())
 }
 
 private fun lowStockReport() {
     println("========== LOW STOCK REPORT ==========")
 
-    print("Enter stock threshold: ")
-    var threshold = readln().toIntOrNull()
-
-    while (threshold == null || threshold < 0) {
-        print("Invalid threshold. Try again: ")
-        threshold = readln().toIntOrNull()
-    }
+    val threshold = readQuantity("Enter stock threshold: ")
 
     println()
     println("----- LOW STOCK INGREDIENTS -----")
@@ -68,9 +69,9 @@ private fun craftablePotionsReport() {
 
     println()
     println("----- CRAFTABLE POTIONS -----")
-    println(reportCraftingService.listCraftablePotions())
+    println(craftingService.listCraftablePotions())
 
     println()
     println("----- UNAVAILABLE RECIPES -----")
-    println(reportCraftingService.listUnavailableRecipes())
+    println(craftingService.listUnavailableRecipes())
 }

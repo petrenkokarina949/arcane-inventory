@@ -4,10 +4,10 @@ import ie.setu.menus.runIngredientMenu
 import ie.setu.menus.runPotionMenu
 import ie.setu.menus.runRecipeMenu
 import ie.setu.menus.runInventoryMenu
-import ie.setu.menus.ingredientAPI
-import ie.setu.menus.potionAPI
-import ie.setu.menus.recipeAPI
 import ie.setu.menus.runReportsMenu
+import ie.setu.ApplicationContext.ingredientAPI
+import ie.setu.ApplicationContext.potionAPI
+import ie.setu.ApplicationContext.recipeAPI
 
 fun main() {
     var option: Int

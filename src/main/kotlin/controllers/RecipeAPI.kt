@@ -17,7 +17,11 @@ class RecipeAPI(
     private fun getId(): Int {
         return lastId++
     }
-
+    private fun formatRecipe(recipe: Recipe): String {
+        return "${recipe.id}: ${recipe.name} | " +
+                "Potion ID: ${recipe.potionId} | " +
+                "Ingredients: ${recipe.ingredients.size}"
+    }
     fun add(recipe: Recipe): Boolean {
         if (!isValidRecipe(recipe) ||
             !potionAPI.isValidId(recipe.potionId) ||
@@ -40,9 +44,7 @@ class RecipeAPI(
             "No recipes stored"
         } else {
             recipes.joinToString("\n") { recipe ->
-                "${recipe.id}: ${recipe.name} | " +
-                        "Potion ID: ${recipe.potionId} | " +
-                        "Ingredients: ${recipe.ingredients.size}"
+                formatRecipe(recipe)
             }
         }
     }
@@ -59,9 +61,7 @@ class RecipeAPI(
         return recipes.filter { recipe ->
             recipe.name.contains(searchString, ignoreCase = true)
         }.joinToString("\n") { recipe ->
-            "${recipe.id}: ${recipe.name} | " +
-                    "Potion ID: ${recipe.potionId} | " +
-                    "Ingredients: ${recipe.ingredients.size}"
+            formatRecipe(recipe)
         }.ifEmpty { "No matching recipes found" }
     }
     fun addIngredient(

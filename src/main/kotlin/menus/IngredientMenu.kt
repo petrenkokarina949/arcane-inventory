@@ -1,31 +1,15 @@
 package ie.setu.menus
 
-import ie.setu.controllers.IngredientAPI
 import ie.setu.models.Ingredient
 import ie.setu.utils.*
-import ie.setu.persistence.JSONSerializer
-import java.io.File
-internal val ingredientAPI = IngredientAPI(JSONSerializer(File("ingredients.json")))
+import ie.setu.ApplicationContext.ingredientAPI
+import ie.setu.ApplicationContext.recipeAPI
 
 fun runIngredientMenu() {
     var option: Int
 
     do {
-        println("""
-            ==============================
-                INGREDIENT MANAGEMENT
-            ==============================
-            1. Add Ingredient
-            2. List All Ingredients
-            3. Search Ingredients
-            4. Update Ingredient
-            5. Delete Ingredient
-            6. View Ingredient Details
-            7. Filter Ingredients by Category
-            8. Filter Ingredients by Rarity
-            0. Back to Main Menu
-            ==============================
-        """.trimIndent())
+        ingredientMenu()
 
         print("Enter your choice: ")
         option = readln().toIntOrNull() ?: -1
@@ -44,75 +28,48 @@ fun runIngredientMenu() {
         }
     } while (option != 0)
 }
+
+private fun ingredientMenu() {
+    println("""
+        ==============================
+            INGREDIENT MANAGEMENT
+        ==============================
+        1. Add Ingredient
+        2. List All Ingredients
+        3. Search Ingredients
+        4. Update Ingredient
+        5. Delete Ingredient
+        6. View Ingredient Details
+        7. Filter Ingredients by Category
+        8. Filter Ingredients by Rarity
+
+        0. Back to Main Menu
+        ==============================
+    """.trimIndent())
+}
+
 private fun selectCategory(): String {
-    println("Choose ingredient category:")
-
-    for (i in categories.indices) {
-        println("${i + 1}. ${categories[i]}")
-    }
-
-    print("Enter category number: ")
-    var choice = readln().toIntOrNull()
-
-    while (choice == null || choice !in 1..categories.size) {
-        println("Invalid category. Please try again.")
-        print("Enter category number: ")
-        choice = readln().toIntOrNull()
-    }
-
-    return categories[choice - 1]
+    return selectOption(
+        categories,
+        "Choose ingredient category:",
+        "category"
+    )
 }
 
 private fun selectRarity(): String {
-    println("Choose ingredient rarity:")
-
-    for (i in rarities.indices) {
-        println("${i + 1}. ${rarities[i]}")
-    }
-
-    print("Enter rarity number: ")
-    var choice = readln().toIntOrNull()
-
-    while (choice == null || choice !in 1..rarities.size) {
-        println("Invalid rarity. Please try again.")
-        print("Enter rarity number: ")
-        choice = readln().toIntOrNull()
-    }
-
-    return rarities[choice - 1]
+    return selectOption(
+        rarities,
+        "Choose ingredient rarity:",
+        "rarity"
+    )
 }
 
 private fun readIngredientDetails(): Ingredient {
-
-    print("Enter ingredient name: ")
-    var name = readln().trim()
-
-    while (!isValidName(name)) {
-        println("Invalid name. Name must contain at least one letter.")
-        print("Enter ingredient name: ")
-        name = readln().trim()
-    }
-
+    val name = readName("Enter ingredient name: ")
     val category = selectCategory()
     val rarity = selectRarity()
-
-    print("Enter quantity: ")
-    var quantity = readln().toIntOrNull()
-
-    while (quantity == null || !isValidQuantity(quantity)) {
-        println("Invalid quantity. Enter a non-negative whole number.")
-        print("Enter quantity: ")
-        quantity = readln().toIntOrNull()
-    }
-
-    print("Enter price: ")
-    var price = readln().toDoubleOrNull()
-
-    while (price == null || !isValidPrice(price)) {
-        println("Invalid price. Enter a non-negative number.")
-        print("Enter price: ")
-        price = readln().toDoubleOrNull()
-    }
+    val quantity = readQuantity()
+    val price = readPrice()
 
     print("Enter description: ")
     val description = readln().trim()
@@ -126,6 +83,7 @@ private fun readIngredientDetails(): Ingredient {
         description = description
     )
 }
+
 private fun addIngredient() {
     println("========== ADD INGREDIENT ==========")
 
@@ -137,6 +95,7 @@ private fun addIngredient() {
         println("Invalid ingredient details.")
     }
 }
+
 private fun listIngredients() {
     println("========== INGREDIENTS ==========")
 
@@ -144,6 +103,7 @@ private fun listIngredients() {
 
     println("Total ingredients: ${ingredientAPI.numberOfIngredients()}")
 }
+
 private fun searchIngredients() {
     println("========== SEARCH INGREDIENTS ==========")
 
@@ -156,6 +116,7 @@ private fun searchIngredients() {
         println(ingredientAPI.searchByName(searchString))
     }
 }
+
 private fun updateIngredient() {
     println("========== UPDATE INGREDIENT ==========")
 
@@ -182,6 +143,7 @@ private fun updateIngredient() {
         println("Invalid ingredient details.")
     }
 }
+
 private fun deleteIngredient() {
     println("========== DELETE INGREDIENT ==========")
 
@@ -216,6 +178,7 @@ private fun deleteIngredient() {
         println("Deletion cancelled.")
     }
 }
+
 private fun viewIngredientDetails() {
     println("========== INGREDIENT DETAILS ==========")
 
@@ -252,6 +215,7 @@ private fun viewIngredientDetails() {
         println("Ingredient not found.")
     }
 }
+
 private fun filterIngredientsByCategory() {
     println("========== FILTER BY CATEGORY ==========")
     val category = selectCategory()
