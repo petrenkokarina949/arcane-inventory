@@ -1,11 +1,11 @@
 package ie.setu.menus
 
 import ie.setu.utils.formatPrice
-import ie.setu.services.CraftingService
 import ie.setu.utils.readQuantity
+import ie.setu.ApplicationContext.ingredientAPI
+import ie.setu.ApplicationContext.potionAPI
+import ie.setu.ApplicationContext.craftingService
 
-private val reportCraftingService =
-    CraftingService(ingredientAPI, potionAPI, recipeAPI)
 fun runReportsMenu() {
     var option: Int
 
@@ -69,9 +69,9 @@ private fun craftablePotionsReport() {
 
     println()
     println("----- CRAFTABLE POTIONS -----")
-    println(reportCraftingService.listCraftablePotions())
+    println(craftingService.listCraftablePotions())
 
     println()
     println("----- UNAVAILABLE RECIPES -----")
-    println(reportCraftingService.listUnavailableRecipes())
+    println(craftingService.listUnavailableRecipes())
 }

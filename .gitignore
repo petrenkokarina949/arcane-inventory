@@ -46,3 +46,8 @@ bin/
 
 ### Local IDE settings ###
 .idea/
+
+# Generated application data
+/ingredients.json
+/potions.json
+/recipes.json

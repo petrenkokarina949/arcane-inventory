@@ -1,12 +1,9 @@
 package ie.setu.menus
 
-import ie.setu.services.CraftingService
+import ie.setu.ApplicationContext.craftingService
+import ie.setu.ApplicationContext.recipeAPI
 
-private val craftingService = CraftingService(
-    ingredientAPI,
-    potionAPI,
-    recipeAPI
-)
+
 
 fun runInventoryMenu() {
     var option: Int
