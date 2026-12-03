@@ -3,8 +3,6 @@ package ie.setu.menus
 import ie.setu.ApplicationContext.craftingService
 import ie.setu.ApplicationContext.recipeAPI
 
-
-
 fun runInventoryMenu() {
     var option: Int
 
@@ -26,7 +24,8 @@ fun runInventoryMenu() {
 }
 
 private fun inventoryMenu() {
-    println("""
+    println(
+        """
         ==============================
             INVENTORY AND CRAFTING
         ==============================
@@ -37,7 +36,8 @@ private fun inventoryMenu() {
 
         0. Back to Main Menu
         ==============================
-    """.trimIndent())
+        """.trimIndent(),
+    )
 }
 
 private fun viewIngredientInventory() {

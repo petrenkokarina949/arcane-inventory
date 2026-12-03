@@ -2,10 +2,15 @@ package controllers
 
 import ie.setu.controllers.PotionAPI
 import ie.setu.models.Potion
-import kotlin.test.*
+import kotlin.test.BeforeTest
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class PotionAPITest {
-
     private lateinit var potionAPI: PotionAPI
     private lateinit var healingPotion: Potion
     private lateinit var manaPotion: Potion
@@ -14,25 +19,27 @@ class PotionAPITest {
     fun setup() {
         potionAPI = PotionAPI()
 
-        healingPotion = Potion(
-            name = "Healing Potion",
-            category = "Healing",
-            rarity = "Common",
-            effect = "Restores 50 HP",
-            quantity = 10,
-            price = 25.50,
-            description = "Restores health"
-        )
+        healingPotion =
+            Potion(
+                name = "Healing Potion",
+                category = "Healing",
+                rarity = "Common",
+                effect = "Restores 50 HP",
+                quantity = 10,
+                price = 25.50,
+                description = "Restores health",
+            )
 
-        manaPotion = Potion(
-            name = "Mana Potion",
-            category = "Mana",
-            rarity = "Rare",
-            effect = "Restores 100 MP",
-            quantity = 5,
-            price = 40.00,
-            description = "Restores mana"
-        )
+        manaPotion =
+            Potion(
+                name = "Mana Potion",
+                category = "Mana",
+                rarity = "Rare",
+                effect = "Restores 100 MP",
+                quantity = 5,
+                price = 40.00,
+                description = "Restores mana",
+            )
     }
 
     // ADD TESTS
@@ -66,7 +73,7 @@ class PotionAPITest {
     fun listEmptyPotions() {
         assertEquals(
             "No potions stored",
-            potionAPI.listAllPotions()
+            potionAPI.listAllPotions(),
         )
     }
 
@@ -99,7 +106,7 @@ class PotionAPITest {
 
         assertEquals(
             healingPotion,
-            potionAPI.findPotion(healingPotion.id)
+            potionAPI.findPotion(healingPotion.id),
         )
         assertTrue(potionAPI.isValidId(healingPotion.id))
     }
@@ -136,7 +143,7 @@ class PotionAPITest {
 
         assertEquals(
             "No matching potions found",
-            potionAPI.searchByName("Poison")
+            potionAPI.searchByName("Poison"),
         )
     }
 
@@ -146,15 +153,16 @@ class PotionAPITest {
     fun updateExistingPotion() {
         potionAPI.add(healingPotion)
 
-        val updatedPotion = Potion(
-            name = "Greater Healing Potion",
-            category = "Healing",
-            rarity = "Epic",
-            effect = "Restores 200 HP",
-            quantity = 20,
-            price = 75.00,
-            description = "Powerful healing potion"
-        )
+        val updatedPotion =
+            Potion(
+                name = "Greater Healing Potion",
+                category = "Healing",
+                rarity = "Epic",
+                effect = "Restores 200 HP",
+                quantity = 20,
+                price = 75.00,
+                description = "Powerful healing potion",
+            )
 
         val id = healingPotion.id
 
@@ -185,7 +193,7 @@ class PotionAPITest {
         manaPotion.price = -10.0
 
         assertFalse(
-            potionAPI.update(healingPotion.id, manaPotion)
+            potionAPI.update(healingPotion.id, manaPotion),
         )
 
         val result = potionAPI.findPotion(healingPotion.id)

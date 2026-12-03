@@ -1,9 +1,15 @@
 package ie.setu.menus
 
-import ie.setu.models.Ingredient
-import ie.setu.utils.*
 import ie.setu.ApplicationContext.ingredientAPI
 import ie.setu.ApplicationContext.recipeAPI
+import ie.setu.models.Ingredient
+import ie.setu.utils.categories
+import ie.setu.utils.formatPrice
+import ie.setu.utils.rarities
+import ie.setu.utils.readName
+import ie.setu.utils.readPrice
+import ie.setu.utils.readQuantity
+import ie.setu.utils.selectOption
 
 fun runIngredientMenu() {
     var option: Int
@@ -30,7 +36,8 @@ fun runIngredientMenu() {
 }
 
 private fun ingredientMenu() {
-    println("""
+    println(
+        """
         ==============================
             INGREDIENT MANAGEMENT
         ==============================
@@ -45,24 +52,23 @@ private fun ingredientMenu() {
 
         0. Back to Main Menu
         ==============================
-    """.trimIndent())
+        """.trimIndent(),
+    )
 }
 
-private fun selectCategory(): String {
-    return selectOption(
+private fun selectCategory(): String =
+    selectOption(
         categories,
         "Choose ingredient category:",
-        "category"
+        "category",
     )
-}
 
-private fun selectRarity(): String {
-    return selectOption(
+private fun selectRarity(): String =
+    selectOption(
         rarities,
         "Choose ingredient rarity:",
-        "rarity"
+        "rarity",
     )
-}
 
 private fun readIngredientDetails(): Ingredient {
     val name = readName("Enter ingredient name: ")
@@ -80,7 +86,7 @@ private fun readIngredientDetails(): Ingredient {
         rarity = rarity,
         quantity = quantity,
         price = price,
-        description = description
+        description = description,
     )
 }
 
@@ -200,7 +206,8 @@ private fun viewIngredientDetails() {
     val ingredient = ingredientAPI.findIngredient(id)
 
     if (ingredient != null) {
-        println("""
+        println(
+            """
             ==============================
             ID: ${ingredient.id}
             Name: ${ingredient.name}
@@ -210,7 +217,8 @@ private fun viewIngredientDetails() {
             Price: ${formatPrice(ingredient.price)}
             Description: ${ingredient.description}
             ==============================
-        """.trimIndent())
+            """.trimIndent(),
+        )
     } else {
         println("Ingredient not found.")
     }

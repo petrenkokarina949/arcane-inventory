@@ -2,8 +2,14 @@ package ie.setu.menus
 import ie.setu.ApplicationContext.potionAPI
 import ie.setu.ApplicationContext.recipeAPI
 import ie.setu.models.Potion
-import ie.setu.utils.*
-
+import ie.setu.utils.formatPrice
+import ie.setu.utils.isValidEffect
+import ie.setu.utils.potionCategories
+import ie.setu.utils.rarities
+import ie.setu.utils.readName
+import ie.setu.utils.readPrice
+import ie.setu.utils.readQuantity
+import ie.setu.utils.selectOption
 
 fun runPotionMenu() {
     var option: Int
@@ -30,7 +36,8 @@ fun runPotionMenu() {
 }
 
 private fun potionMenu() {
-    println("""
+    println(
+        """
         ==============================
               POTION MANAGEMENT
         ==============================
@@ -45,8 +52,10 @@ private fun potionMenu() {
 
         0. Back to Main Menu
         ==============================
-    """.trimIndent())
+        """.trimIndent(),
+    )
 }
+
 private fun readPotionDetails(): Potion {
     val name = readName("Enter potion name: ")
     val category = selectPotionCategory()
@@ -73,9 +82,10 @@ private fun readPotionDetails(): Potion {
         effect = effect,
         quantity = quantity,
         price = price,
-        description = description
+        description = description,
     )
 }
+
 private fun addPotion() {
     println("========== ADD POTION ==========")
 
@@ -87,11 +97,13 @@ private fun addPotion() {
         println("Failed to add potion.")
     }
 }
+
 private fun listPotions() {
     println("========== POTIONS ==========")
     println(potionAPI.listAllPotions())
     println("Total potions: ${potionAPI.numberOfPotions()}")
 }
+
 private fun updatePotion() {
     println("========== UPDATE POTION ==========")
 
@@ -118,6 +130,7 @@ private fun updatePotion() {
         println("Failed to update potion.")
     }
 }
+
 private fun deletePotion() {
     println("========== DELETE POTION ==========")
 
@@ -152,6 +165,7 @@ private fun deletePotion() {
         println("Deletion cancelled.")
     }
 }
+
 private fun searchPotions() {
     println("========== SEARCH POTIONS ==========")
 
@@ -164,6 +178,7 @@ private fun searchPotions() {
         println(potionAPI.searchByName(searchString))
     }
 }
+
 private fun viewPotionDetails() {
     println("========== POTION DETAILS ==========")
 
@@ -185,7 +200,8 @@ private fun viewPotionDetails() {
     val potion = potionAPI.findPotion(id)
 
     if (potion != null) {
-        println("""
+        println(
+            """
             ID: ${potion.id}
             Name: ${potion.name}
             Category: ${potion.category}
@@ -194,25 +210,27 @@ private fun viewPotionDetails() {
             Quantity: ${potion.quantity}
             Price: ${formatPrice(potion.price)}
             Description: ${potion.description}
-        """.trimIndent())
+            """.trimIndent(),
+        )
     } else {
         println("Potion not found.")
     }
 }
-private fun selectPotionCategory(): String {
-    return selectOption(
+
+private fun selectPotionCategory(): String =
+    selectOption(
         potionCategories,
         "Choose potion category:",
-        "category"
+        "category",
     )
-}
-private fun selectPotionRarity(): String {
-    return selectOption(
+
+private fun selectPotionRarity(): String =
+    selectOption(
         rarities,
         "Choose potion rarity:",
-        "rarity"
+        "rarity",
     )
-}
+
 private fun filterPotionsByCategory() {
     println("========== FILTER BY CATEGORY ==========")
     val category = selectPotionCategory()

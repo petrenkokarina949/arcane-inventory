@@ -1,90 +1,78 @@
 package ie.setu.utils
 
 import ie.setu.models.Ingredient
-import java.util.Locale
 import ie.setu.models.Potion
 import ie.setu.models.Recipe
-val categories = arrayOf(
-    "Herb",
-    "Mineral",
-    "Monster Part",
-    "Magical Essence",
-    "Fungi"
-)
+import java.util.Locale
 
-val rarities = arrayOf(
-    "Common",
-    "Uncommon",
-    "Rare",
-    "Epic",
-    "Legendary"
-)
+val categories =
+    arrayOf(
+        "Herb",
+        "Mineral",
+        "Monster Part",
+        "Magical Essence",
+        "Fungi",
+    )
 
-val potionCategories = arrayOf(
-    "Healing",
-    "Mana",
-    "Buff",
-    "Resistance",
-    "Poison"
-)
+val rarities =
+    arrayOf(
+        "Common",
+        "Uncommon",
+        "Rare",
+        "Epic",
+        "Legendary",
+    )
 
-fun isValidName(name: String): Boolean {
-    return name.isNotBlank() && name.any { it.isLetter() }
-}
+val potionCategories =
+    arrayOf(
+        "Healing",
+        "Mana",
+        "Buff",
+        "Resistance",
+        "Poison",
+    )
 
-fun isValidCategory(category: String): Boolean {
-    return category in categories
-}
+fun isValidName(name: String): Boolean = name.isNotBlank() && name.any { it.isLetter() }
 
-fun isValidRarity(rarity: String): Boolean {
-    return rarity in rarities
-}
+fun isValidCategory(category: String): Boolean = category in categories
 
-fun isValidQuantity(quantity: Int): Boolean {
-    return quantity >= 0
-}
+fun isValidRarity(rarity: String): Boolean = rarity in rarities
 
-fun isValidPrice(price: Double): Boolean {
-    return price.isFinite() && price >= 0
-}
-fun isValidIngredient(ingredient: Ingredient): Boolean {
-    return isValidName(ingredient.name) &&
-            isValidCategory(ingredient.category) &&
-            isValidRarity(ingredient.rarity) &&
-            isValidQuantity(ingredient.quantity) &&
-            isValidPrice(ingredient.price)
-}
-fun formatPrice(price: Double): String {
-    return String.format(Locale.US, "%.2f", price)
-}
-fun isValidPotionCategory(category: String): Boolean {
-    return category in potionCategories
-}
+fun isValidQuantity(quantity: Int): Boolean = quantity >= 0
 
-fun isValidEffect(effect: String): Boolean {
-    return effect.isNotBlank()
-}
+fun isValidPrice(price: Double): Boolean = price.isFinite() && price >= 0
 
-fun isValidPotion(potion: Potion): Boolean {
-    return isValidName(potion.name) &&
-            isValidPotionCategory(potion.category) &&
-            isValidRarity(potion.rarity) &&
-            isValidEffect(potion.effect) &&
-            isValidQuantity(potion.quantity) &&
-            isValidPrice(potion.price)
-}
-fun isValidRecipeQuantity(quantity: Int): Boolean {
-    return quantity > 0
-}
+fun isValidIngredient(ingredient: Ingredient): Boolean =
+    isValidName(ingredient.name) &&
+        isValidCategory(ingredient.category) &&
+        isValidRarity(ingredient.rarity) &&
+        isValidQuantity(ingredient.quantity) &&
+        isValidPrice(ingredient.price)
 
-fun isValidRecipe(recipe: Recipe): Boolean {
-    return isValidName(recipe.name) &&
-            recipe.potionId >= 0 &&
-            recipe.ingredients.all { ingredient ->
-                ingredient.ingredientId >= 0 &&
-                        isValidRecipeQuantity(ingredient.quantity)
-            } &&
-            recipe.ingredients.distinctBy { ingredient ->
+fun formatPrice(price: Double): String = String.format(Locale.US, "%.2f", price)
+
+fun isValidPotionCategory(category: String): Boolean = category in potionCategories
+
+fun isValidEffect(effect: String): Boolean = effect.isNotBlank()
+
+fun isValidPotion(potion: Potion): Boolean =
+    isValidName(potion.name) &&
+        isValidPotionCategory(potion.category) &&
+        isValidRarity(potion.rarity) &&
+        isValidEffect(potion.effect) &&
+        isValidQuantity(potion.quantity) &&
+        isValidPrice(potion.price)
+
+fun isValidRecipeQuantity(quantity: Int): Boolean = quantity > 0
+
+fun isValidRecipe(recipe: Recipe): Boolean =
+    isValidName(recipe.name) &&
+        recipe.potionId >= 0 &&
+        recipe.ingredients.all { ingredient ->
+            ingredient.ingredientId >= 0 &&
+                isValidRecipeQuantity(ingredient.quantity)
+        } &&
+        recipe.ingredients
+            .distinctBy { ingredient ->
                 ingredient.ingredientId
             }.size == recipe.ingredients.size
-}

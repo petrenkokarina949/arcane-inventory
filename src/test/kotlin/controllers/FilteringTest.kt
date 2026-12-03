@@ -4,10 +4,13 @@ import ie.setu.controllers.IngredientAPI
 import ie.setu.controllers.PotionAPI
 import ie.setu.models.Ingredient
 import ie.setu.models.Potion
-import kotlin.test.*
+import kotlin.test.BeforeTest
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 class FilteringTest {
-
     private lateinit var ingredientAPI: IngredientAPI
     private lateinit var potionAPI: PotionAPI
 
@@ -22,43 +25,47 @@ class FilteringTest {
         ingredientAPI = IngredientAPI()
         potionAPI = PotionAPI()
 
-        moonHerb = Ingredient(
-            name = "Moon Herb",
-            category = "Herb",
-            rarity = "Common",
-            quantity = 10,
-            price = 5.50,
-            description = "Magical herb"
-        )
+        moonHerb =
+            Ingredient(
+                name = "Moon Herb",
+                category = "Herb",
+                rarity = "Common",
+                quantity = 10,
+                price = 5.50,
+                description = "Magical herb",
+            )
 
-        magicCrystal = Ingredient(
-            name = "Magic Crystal",
-            category = "Mineral",
-            rarity = "Rare",
-            quantity = 5,
-            price = 25.00,
-            description = "Magical crystal"
-        )
+        magicCrystal =
+            Ingredient(
+                name = "Magic Crystal",
+                category = "Mineral",
+                rarity = "Rare",
+                quantity = 5,
+                price = 25.00,
+                description = "Magical crystal",
+            )
 
-        healingPotion = Potion(
-            name = "Healing Potion",
-            category = "Healing",
-            rarity = "Common",
-            effect = "Restores health",
-            quantity = 0,
-            price = 30.00,
-            description = "Healing potion"
-        )
+        healingPotion =
+            Potion(
+                name = "Healing Potion",
+                category = "Healing",
+                rarity = "Common",
+                effect = "Restores health",
+                quantity = 0,
+                price = 30.00,
+                description = "Healing potion",
+            )
 
-        manaPotion = Potion(
-            name = "Mana Potion",
-            category = "Mana",
-            rarity = "Uncommon",
-            effect = "Restores mana",
-            quantity = 0,
-            price = 40.00,
-            description = "Mana potion"
-        )
+        manaPotion =
+            Potion(
+                name = "Mana Potion",
+                category = "Mana",
+                rarity = "Uncommon",
+                effect = "Restores mana",
+                quantity = 0,
+                price = 40.00,
+                description = "Mana potion",
+            )
 
         ingredientAPI.add(moonHerb)
         ingredientAPI.add(magicCrystal)
@@ -89,7 +96,7 @@ class FilteringTest {
 
         assertEquals(
             "No ingredients found in this category",
-            result
+            result,
         )
     }
 
@@ -99,7 +106,7 @@ class FilteringTest {
 
         assertEquals(
             "No ingredients found with this rarity",
-            result
+            result,
         )
     }
 
@@ -109,7 +116,7 @@ class FilteringTest {
 
         assertEquals(
             "No ingredients found in this category",
-            emptyAPI.filterByCategory("Herb")
+            emptyAPI.filterByCategory("Herb"),
         )
     }
 
@@ -119,7 +126,7 @@ class FilteringTest {
 
         assertEquals(
             "No ingredients found with this rarity",
-            emptyAPI.filterByRarity("Common")
+            emptyAPI.filterByRarity("Common"),
         )
     }
 
@@ -165,7 +172,7 @@ class FilteringTest {
 
         assertEquals(
             "No potions found in this category",
-            result
+            result,
         )
     }
 
@@ -175,7 +182,7 @@ class FilteringTest {
 
         assertEquals(
             "No potions found with this rarity",
-            result
+            result,
         )
     }
 
@@ -185,7 +192,7 @@ class FilteringTest {
 
         assertEquals(
             "No potions found in this category",
-            emptyAPI.filterByCategory("Healing")
+            emptyAPI.filterByCategory("Healing"),
         )
     }
 
@@ -195,7 +202,7 @@ class FilteringTest {
 
         assertEquals(
             "No potions found with this rarity",
-            emptyAPI.filterByRarity("Common")
+            emptyAPI.filterByRarity("Common"),
         )
     }
 

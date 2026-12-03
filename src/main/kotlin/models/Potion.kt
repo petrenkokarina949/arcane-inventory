@@ -1,5 +1,8 @@
 package ie.setu.models
 
+/**
+ * Represents a potion stored in the inventory.
+ */
 data class Potion(
     var id: Int = 0,
     var name: String,
@@ -8,5 +11,5 @@ data class Potion(
     var effect: String,
     var quantity: Int,
     var price: Double,
-    var description: String
+    var description: String,
 )

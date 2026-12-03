@@ -1,0 +1,35 @@
+name: Build, Test and Report
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Grant execute permission
+        run: chmod +x gradlew
+
+      - name: Build and generate reports
+        run: ./gradlew generateProjectReport
+
+      - name: Upload project report
+        uses: actions/upload-artifact@v4
+        with:
+          name: arcane-inventory-report
+          path: build/project-report/
