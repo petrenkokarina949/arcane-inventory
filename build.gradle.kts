@@ -1,5 +1,7 @@
 plugins {
     kotlin("jvm") version "2.4.20"
+    application
+    jacoco
 }
 
 group = "ie.setu"
@@ -10,6 +12,9 @@ repositories {
 }
 
 dependencies {
+    implementation("tools.jackson.core:jackson-databind:3.1.4")
+    implementation("tools.jackson.module:jackson-module-kotlin:3.1.4")
+
     testImplementation(kotlin("test"))
 }
 
@@ -17,12 +22,11 @@ kotlin {
     jvmToolchain(25)
 }
 
+application {
+    mainClass.set("ie.setu.MainKt")
+}
+
 tasks.test {
     useJUnitPlatform()
-}
-dependencies {
-    implementation("tools.jackson.core:jackson-databind:3.1.4")
-    implementation("tools.jackson.module:jackson-module-kotlin:3.1.4")
-
-    testImplementation(kotlin("test"))
+    finalizedBy(tasks.jacocoTestReport)
 }
