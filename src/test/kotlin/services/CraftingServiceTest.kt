@@ -7,10 +7,15 @@ import ie.setu.models.Ingredient
 import ie.setu.models.Potion
 import ie.setu.models.Recipe
 import ie.setu.services.CraftingService
-import kotlin.test.*
+import kotlin.test.BeforeTest
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class CraftingServiceTest {
-
     private lateinit var ingredientAPI: IngredientAPI
     private lateinit var potionAPI: PotionAPI
     private lateinit var recipeAPI: RecipeAPI
@@ -22,11 +27,12 @@ class CraftingServiceTest {
         potionAPI = PotionAPI()
         recipeAPI = RecipeAPI(ingredientAPI, potionAPI)
 
-        craftingService = CraftingService(
-            ingredientAPI,
-            potionAPI,
-            recipeAPI
-        )
+        craftingService =
+            CraftingService(
+                ingredientAPI,
+                potionAPI,
+                recipeAPI,
+            )
 
         ingredientAPI.add(
             Ingredient(
@@ -35,8 +41,8 @@ class CraftingServiceTest {
                 rarity = "Common",
                 quantity = 10,
                 price = 5.50,
-                description = "Magical herb"
-            )
+                description = "Magical herb",
+            ),
         )
 
         ingredientAPI.add(
@@ -46,8 +52,8 @@ class CraftingServiceTest {
                 rarity = "Rare",
                 quantity = 5,
                 price = 25.00,
-                description = "Magical crystal"
-            )
+                description = "Magical crystal",
+            ),
         )
 
         potionAPI.add(
@@ -58,16 +64,16 @@ class CraftingServiceTest {
                 effect = "Restores health",
                 quantity = 0,
                 price = 30.00,
-                description = "Healing potion"
-            )
+                description = "Healing potion",
+            ),
         )
 
         recipeAPI.add(
             Recipe(
                 name = "Healing Recipe",
                 potionId = 0,
-                description = "Restores health"
-            )
+                description = "Restores health",
+            ),
         )
 
         recipeAPI.addIngredient(0, 0, 3)
@@ -145,17 +151,17 @@ class CraftingServiceTest {
 
         assertEquals(
             7,
-            ingredientAPI.findIngredient(0)?.quantity
+            ingredientAPI.findIngredient(0)?.quantity,
         )
 
         assertEquals(
             3,
-            ingredientAPI.findIngredient(1)?.quantity
+            ingredientAPI.findIngredient(1)?.quantity,
         )
 
         assertEquals(
             1,
-            potionAPI.findPotion(0)?.quantity
+            potionAPI.findPotion(0)?.quantity,
         )
     }
 
@@ -166,17 +172,17 @@ class CraftingServiceTest {
 
         assertEquals(
             4,
-            ingredientAPI.findIngredient(0)?.quantity
+            ingredientAPI.findIngredient(0)?.quantity,
         )
 
         assertEquals(
             1,
-            ingredientAPI.findIngredient(1)?.quantity
+            ingredientAPI.findIngredient(1)?.quantity,
         )
 
         assertEquals(
             2,
-            potionAPI.findPotion(0)?.quantity
+            potionAPI.findPotion(0)?.quantity,
         )
     }
 
@@ -188,17 +194,17 @@ class CraftingServiceTest {
 
         assertEquals(
             10,
-            ingredientAPI.findIngredient(0)?.quantity
+            ingredientAPI.findIngredient(0)?.quantity,
         )
 
         assertEquals(
             1,
-            ingredientAPI.findIngredient(1)?.quantity
+            ingredientAPI.findIngredient(1)?.quantity,
         )
 
         assertEquals(
             0,
-            potionAPI.findPotion(0)?.quantity
+            potionAPI.findPotion(0)?.quantity,
         )
     }
 
@@ -210,17 +216,17 @@ class CraftingServiceTest {
 
         assertEquals(
             4,
-            ingredientAPI.findIngredient(0)?.quantity
+            ingredientAPI.findIngredient(0)?.quantity,
         )
 
         assertEquals(
             1,
-            ingredientAPI.findIngredient(1)?.quantity
+            ingredientAPI.findIngredient(1)?.quantity,
         )
 
         assertEquals(
             2,
-            potionAPI.findPotion(0)?.quantity
+            potionAPI.findPotion(0)?.quantity,
         )
     }
 
@@ -233,12 +239,12 @@ class CraftingServiceTest {
 
         assertEquals(
             0,
-            ingredientAPI.findIngredient(0)?.quantity
+            ingredientAPI.findIngredient(0)?.quantity,
         )
 
         assertEquals(
             0,
-            ingredientAPI.findIngredient(1)?.quantity
+            ingredientAPI.findIngredient(1)?.quantity,
         )
     }
 
@@ -251,7 +257,7 @@ class CraftingServiceTest {
 
         assertEquals(
             10,
-            ingredientAPI.findIngredient(0)?.quantity
+            ingredientAPI.findIngredient(0)?.quantity,
         )
     }
 
@@ -264,12 +270,12 @@ class CraftingServiceTest {
 
         assertEquals(
             10,
-            ingredientAPI.findIngredient(0)?.quantity
+            ingredientAPI.findIngredient(0)?.quantity,
         )
 
         assertEquals(
             0,
-            potionAPI.findPotion(0)?.quantity
+            potionAPI.findPotion(0)?.quantity,
         )
     }
 
@@ -277,7 +283,7 @@ class CraftingServiceTest {
     fun noErrorWhenCraftingIsPossible() {
         assertEquals(
             "",
-            craftingService.getCraftingError(0)
+            craftingService.getCraftingError(0),
         )
     }
 
@@ -285,7 +291,7 @@ class CraftingServiceTest {
     fun errorForNonExistingRecipe() {
         assertEquals(
             "Recipe not found.",
-            craftingService.getCraftingError(999)
+            craftingService.getCraftingError(999),
         )
     }
 
@@ -296,7 +302,7 @@ class CraftingServiceTest {
 
         assertEquals(
             "Recipe has no ingredients.",
-            craftingService.getCraftingError(0)
+            craftingService.getCraftingError(0),
         )
     }
 
@@ -306,7 +312,7 @@ class CraftingServiceTest {
 
         assertEquals(
             "Potion not found.",
-            craftingService.getCraftingError(0)
+            craftingService.getCraftingError(0),
         )
     }
 
@@ -316,7 +322,7 @@ class CraftingServiceTest {
 
         assertEquals(
             "Required ingredient not found.",
-            craftingService.getCraftingError(0)
+            craftingService.getCraftingError(0),
         )
     }
 
@@ -326,7 +332,7 @@ class CraftingServiceTest {
 
         assertEquals(
             "Not enough Moon Herb. Required: 3, Available: 1.",
-            craftingService.getCraftingError(0)
+            craftingService.getCraftingError(0),
         )
     }
 
@@ -339,7 +345,7 @@ class CraftingServiceTest {
 
         assertEquals(
             "Invalid required quantity.",
-            craftingService.getCraftingError(0)
+            craftingService.getCraftingError(0),
         )
     }
 
@@ -349,17 +355,17 @@ class CraftingServiceTest {
 
         assertEquals(
             10,
-            ingredientAPI.findIngredient(0)?.quantity
+            ingredientAPI.findIngredient(0)?.quantity,
         )
 
         assertEquals(
             5,
-            ingredientAPI.findIngredient(1)?.quantity
+            ingredientAPI.findIngredient(1)?.quantity,
         )
 
         assertEquals(
             0,
-            potionAPI.findPotion(0)?.quantity
+            potionAPI.findPotion(0)?.quantity,
         )
     }
 }

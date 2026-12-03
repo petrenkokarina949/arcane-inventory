@@ -25,6 +25,7 @@ fun readQuantity(prompt: String = "Enter quantity: "): Int {
 
     return quantity
 }
+
 fun readPrice(): Double {
     print("Enter price: ")
     var price = readln().toDoubleOrNull()
@@ -41,7 +42,7 @@ fun readPrice(): Double {
 fun selectOption(
     options: Array<String>,
     title: String,
-    optionName: String
+    optionName: String,
 ): String {
     println(title)
 

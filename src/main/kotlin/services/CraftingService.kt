@@ -5,30 +5,28 @@ import ie.setu.controllers.PotionAPI
 import ie.setu.controllers.RecipeAPI
 import ie.setu.models.Recipe
 
+/**
+ * Handles potion crafting and checks ingredient availability.
+ */
 class CraftingService(
     private val ingredientAPI: IngredientAPI,
     private val potionAPI: PotionAPI,
-    private val recipeAPI: RecipeAPI
+    private val recipeAPI: RecipeAPI,
 ) {
+    fun findRecipe(recipeId: Int): Recipe? = recipeAPI.findRecipe(recipeId)
 
-    fun findRecipe(recipeId: Int): Recipe? {
-        return recipeAPI.findRecipe(recipeId)
-    }
+    fun listAvailableIngredients(): String = ingredientAPI.listAllIngredients()
 
-    fun listAvailableIngredients(): String {
-        return ingredientAPI.listAllIngredients()
-    }
+    fun listAvailablePotions(): String = potionAPI.listAllPotions()
 
-    fun listAvailablePotions(): String {
-        return potionAPI.listAllPotions()
-    }
+    fun listAvailableRecipes(): String = recipeAPI.listAllRecipes()
 
-    fun listAvailableRecipes(): String {
-        return recipeAPI.listAllRecipes()
-    }
-    fun canCraft(recipeId: Int): Boolean {
-        return getCraftingError(recipeId).isEmpty()
-    }
+    /**
+     * Checks whether a potion can be crafted using the available ingredients.
+     */
+
+    fun canCraft(recipeId: Int): Boolean = getCraftingError(recipeId).isEmpty()
+
     fun getCraftingError(recipeId: Int): String {
         val recipe = recipeAPI.findRecipe(recipeId)
 
@@ -47,9 +45,10 @@ class CraftingService(
         }
 
         for (requiredIngredient in recipe.ingredients) {
-            val ingredient = ingredientAPI.findIngredient(
-                requiredIngredient.ingredientId
-            )
+            val ingredient =
+                ingredientAPI.findIngredient(
+                    requiredIngredient.ingredientId,
+                )
 
             if (ingredient == null) {
                 return "Required ingredient not found."
@@ -61,28 +60,36 @@ class CraftingService(
 
             if (ingredient.quantity < requiredIngredient.quantity) {
                 return "Not enough ${ingredient.name}. " +
-                        "Required: ${requiredIngredient.quantity}, " +
-                        "Available: ${ingredient.quantity}."
+                    "Required: ${requiredIngredient.quantity}, " +
+                    "Available: ${ingredient.quantity}."
             }
         }
 
         return ""
     }
+
+    /**
+     * Crafts a potion and updates the ingredient and potion quantities.
+     */
+
     fun craftPotion(recipeId: Int): Boolean {
         if (!canCraft(recipeId)) {
             return false
         }
 
-        val recipe = recipeAPI.findRecipe(recipeId)
-            ?: return false
+        val recipe =
+            recipeAPI.findRecipe(recipeId)
+                ?: return false
 
-        val potion = potionAPI.findPotion(recipe.potionId)
-            ?: return false
+        val potion =
+            potionAPI.findPotion(recipe.potionId)
+                ?: return false
 
         for (requiredIngredient in recipe.ingredients) {
-            val ingredient = ingredientAPI.findIngredient(
-                requiredIngredient.ingredientId
-            ) ?: return false
+            val ingredient =
+                ingredientAPI.findIngredient(
+                    requiredIngredient.ingredientId,
+                ) ?: return false
 
             ingredient.quantity -= requiredIngredient.quantity
         }
@@ -91,22 +98,26 @@ class CraftingService(
 
         return true
     }
-    fun listCraftablePotions(): String {
-        return recipeAPI.getAllRecipes().filter { recipe ->
-            canCraft(recipe.id)
-        }.joinToString("\n") { recipe ->
-            val potion = potionAPI.findPotion(recipe.potionId)
 
-            "${recipe.id}: ${recipe.name} | " +
+    fun listCraftablePotions(): String =
+        recipeAPI
+            .getAllRecipes()
+            .filter { recipe ->
+                canCraft(recipe.id)
+            }.joinToString("\n") { recipe ->
+                val potion = potionAPI.findPotion(recipe.potionId)
+
+                "${recipe.id}: ${recipe.name} | " +
                     "Potion: ${potion?.name}"
-        }.ifEmpty { "No craftable potions found" }
-    }
-    fun listUnavailableRecipes(): String {
-        return recipeAPI.getAllRecipes().filter { recipe ->
-            !canCraft(recipe.id)
-        }.joinToString("\n") { recipe ->
-            "${recipe.id}: ${recipe.name} | " +
+            }.ifEmpty { "No craftable potions found" }
+
+    fun listUnavailableRecipes(): String =
+        recipeAPI
+            .getAllRecipes()
+            .filter { recipe ->
+                !canCraft(recipe.id)
+            }.joinToString("\n") { recipe ->
+                "${recipe.id}: ${recipe.name} | " +
                     getCraftingError(recipe.id)
-        }.ifEmpty { "No unavailable recipes found" }
-    }
+            }.ifEmpty { "No unavailable recipes found" }
 }

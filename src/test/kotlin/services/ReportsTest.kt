@@ -7,10 +7,13 @@ import ie.setu.models.Ingredient
 import ie.setu.models.Potion
 import ie.setu.models.Recipe
 import ie.setu.services.CraftingService
-import kotlin.test.*
+import kotlin.test.BeforeTest
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 class ReportsTest {
-
     private lateinit var ingredientAPI: IngredientAPI
     private lateinit var potionAPI: PotionAPI
     private lateinit var recipeAPI: RecipeAPI
@@ -31,61 +34,68 @@ class ReportsTest {
         potionAPI = PotionAPI()
         recipeAPI = RecipeAPI(ingredientAPI, potionAPI)
 
-        craftingService = CraftingService(
-            ingredientAPI,
-            potionAPI,
-            recipeAPI
-        )
+        craftingService =
+            CraftingService(
+                ingredientAPI,
+                potionAPI,
+                recipeAPI,
+            )
 
-        moonHerb = Ingredient(
-            name = "Moon Herb",
-            category = "Herb",
-            rarity = "Common",
-            quantity = 10,
-            price = 5.50,
-            description = "Magical herb"
-        )
+        moonHerb =
+            Ingredient(
+                name = "Moon Herb",
+                category = "Herb",
+                rarity = "Common",
+                quantity = 10,
+                price = 5.50,
+                description = "Magical herb",
+            )
 
-        magicCrystal = Ingredient(
-            name = "Magic Crystal",
-            category = "Mineral",
-            rarity = "Rare",
-            quantity = 5,
-            price = 25.00,
-            description = "Magical crystal"
-        )
+        magicCrystal =
+            Ingredient(
+                name = "Magic Crystal",
+                category = "Mineral",
+                rarity = "Rare",
+                quantity = 5,
+                price = 25.00,
+                description = "Magical crystal",
+            )
 
-        healingPotion = Potion(
-            name = "Healing Potion",
-            category = "Healing",
-            rarity = "Common",
-            effect = "Restores health",
-            quantity = 0,
-            price = 30.00,
-            description = "Healing potion"
-        )
+        healingPotion =
+            Potion(
+                name = "Healing Potion",
+                category = "Healing",
+                rarity = "Common",
+                effect = "Restores health",
+                quantity = 0,
+                price = 30.00,
+                description = "Healing potion",
+            )
 
-        manaPotion = Potion(
-            name = "Mana Potion",
-            category = "Mana",
-            rarity = "Uncommon",
-            effect = "Restores mana",
-            quantity = 0,
-            price = 40.00,
-            description = "Mana potion"
-        )
+        manaPotion =
+            Potion(
+                name = "Mana Potion",
+                category = "Mana",
+                rarity = "Uncommon",
+                effect = "Restores mana",
+                quantity = 0,
+                price = 40.00,
+                description = "Mana potion",
+            )
 
-        healingRecipe = Recipe(
-            name = "Healing Recipe",
-            potionId = 0,
-            description = "Restores health"
-        )
+        healingRecipe =
+            Recipe(
+                name = "Healing Recipe",
+                potionId = 0,
+                description = "Restores health",
+            )
 
-        manaRecipe = Recipe(
-            name = "Mana Recipe",
-            potionId = 1,
-            description = "Restores mana"
-        )
+        manaRecipe =
+            Recipe(
+                name = "Mana Recipe",
+                potionId = 1,
+                description = "Restores mana",
+            )
 
         assertTrue(ingredientAPI.add(moonHerb))
         assertTrue(ingredientAPI.add(magicCrystal))
@@ -126,7 +136,7 @@ class ReportsTest {
 
         assertEquals(
             "No low stock ingredients found",
-            result
+            result,
         )
     }
 
@@ -136,7 +146,7 @@ class ReportsTest {
 
         assertEquals(
             "No low stock ingredients found",
-            emptyAPI.listLowStockIngredients(5)
+            emptyAPI.listLowStockIngredients(5),
         )
     }
 
@@ -168,7 +178,7 @@ class ReportsTest {
 
         assertEquals(
             "No low stock potions found",
-            potionAPI.listLowStockPotions(5)
+            potionAPI.listLowStockPotions(5),
         )
     }
 
@@ -178,7 +188,7 @@ class ReportsTest {
 
         assertEquals(
             "No low stock potions found",
-            emptyAPI.listLowStockPotions(5)
+            emptyAPI.listLowStockPotions(5),
         )
     }
 
@@ -187,7 +197,7 @@ class ReportsTest {
         assertEquals(
             180.00,
             ingredientAPI.totalInventoryValue(),
-            0.001
+            0.001,
         )
     }
 
@@ -199,7 +209,7 @@ class ReportsTest {
         assertEquals(
             180.00,
             potionAPI.totalInventoryValue(),
-            0.001
+            0.001,
         )
     }
 
@@ -210,7 +220,7 @@ class ReportsTest {
         assertEquals(
             0.00,
             emptyAPI.totalInventoryValue(),
-            0.001
+            0.001,
         )
     }
 
@@ -221,7 +231,7 @@ class ReportsTest {
         assertEquals(
             0.00,
             emptyAPI.totalInventoryValue(),
-            0.001
+            0.001,
         )
     }
 
@@ -230,7 +240,7 @@ class ReportsTest {
         assertEquals(
             0.00,
             potionAPI.totalInventoryValue(),
-            0.001
+            0.001,
         )
     }
 
@@ -241,13 +251,13 @@ class ReportsTest {
         assertEquals(
             113.50,
             ingredientAPI.totalInventoryValue(),
-            0.001
+            0.001,
         )
 
         assertEquals(
             30.00,
             potionAPI.totalInventoryValue(),
-            0.001
+            0.001,
         )
     }
 
@@ -271,8 +281,8 @@ class ReportsTest {
 
         assertTrue(
             result.contains(
-                "Not enough Magic Crystal. Required: 6, Available: 5."
-            )
+                "Not enough Magic Crystal. Required: 6, Available: 5.",
+            ),
         )
     }
 
@@ -283,7 +293,7 @@ class ReportsTest {
 
         assertEquals(
             "No craftable potions found",
-            craftingService.listCraftablePotions()
+            craftingService.listCraftablePotions(),
         )
     }
 
@@ -293,7 +303,7 @@ class ReportsTest {
 
         assertEquals(
             "No unavailable recipes found",
-            craftingService.listUnavailableRecipes()
+            craftingService.listUnavailableRecipes(),
         )
     }
 
@@ -304,12 +314,12 @@ class ReportsTest {
 
         assertEquals(
             "No craftable potions found",
-            craftingService.listCraftablePotions()
+            craftingService.listCraftablePotions(),
         )
 
         assertEquals(
             "No unavailable recipes found",
-            craftingService.listUnavailableRecipes()
+            craftingService.listUnavailableRecipes(),
         )
     }
 
@@ -336,22 +346,22 @@ class ReportsTest {
 
         assertEquals(
             originalMoonHerb,
-            ingredientAPI.findIngredient(0)
+            ingredientAPI.findIngredient(0),
         )
 
         assertEquals(
             originalMagicCrystal,
-            ingredientAPI.findIngredient(1)
+            ingredientAPI.findIngredient(1),
         )
 
         assertEquals(
             originalHealingPotion,
-            potionAPI.findPotion(0)
+            potionAPI.findPotion(0),
         )
 
         assertEquals(
             originalManaPotion,
-            potionAPI.findPotion(1)
+            potionAPI.findPotion(1),
         )
     }
 }

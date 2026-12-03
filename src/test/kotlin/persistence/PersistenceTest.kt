@@ -9,10 +9,15 @@ import ie.setu.models.Recipe
 import ie.setu.persistence.JSONSerializer
 import java.io.File
 import java.nio.file.Files
-import kotlin.test.*
+import kotlin.test.AfterTest
+import kotlin.test.BeforeTest
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 class PersistenceTest {
-
     private lateinit var testDirectory: File
 
     private lateinit var ingredientFile: File
@@ -47,61 +52,68 @@ class PersistenceTest {
         potionAPI =
             PotionAPI(JSONSerializer(potionFile))
 
-        recipeAPI = RecipeAPI(
-            ingredientAPI,
-            potionAPI,
-            JSONSerializer(recipeFile)
-        )
+        recipeAPI =
+            RecipeAPI(
+                ingredientAPI,
+                potionAPI,
+                JSONSerializer(recipeFile),
+            )
 
-        moonHerb = Ingredient(
-            name = "Moon Herb",
-            category = "Herb",
-            rarity = "Common",
-            quantity = 10,
-            price = 5.50,
-            description = "Magical herb"
-        )
+        moonHerb =
+            Ingredient(
+                name = "Moon Herb",
+                category = "Herb",
+                rarity = "Common",
+                quantity = 10,
+                price = 5.50,
+                description = "Magical herb",
+            )
 
-        magicCrystal = Ingredient(
-            name = "Magic Crystal",
-            category = "Mineral",
-            rarity = "Rare",
-            quantity = 5,
-            price = 25.00,
-            description = "Magical crystal"
-        )
+        magicCrystal =
+            Ingredient(
+                name = "Magic Crystal",
+                category = "Mineral",
+                rarity = "Rare",
+                quantity = 5,
+                price = 25.00,
+                description = "Magical crystal",
+            )
 
-        healingPotion = Potion(
-            name = "Healing Potion",
-            category = "Healing",
-            rarity = "Common",
-            effect = "Restores health",
-            quantity = 0,
-            price = 30.00,
-            description = "Healing potion"
-        )
+        healingPotion =
+            Potion(
+                name = "Healing Potion",
+                category = "Healing",
+                rarity = "Common",
+                effect = "Restores health",
+                quantity = 0,
+                price = 30.00,
+                description = "Healing potion",
+            )
 
-        manaPotion = Potion(
-            name = "Mana Potion",
-            category = "Mana",
-            rarity = "Uncommon",
-            effect = "Restores mana",
-            quantity = 0,
-            price = 40.00,
-            description = "Mana potion"
-        )
+        manaPotion =
+            Potion(
+                name = "Mana Potion",
+                category = "Mana",
+                rarity = "Uncommon",
+                effect = "Restores mana",
+                quantity = 0,
+                price = 40.00,
+                description = "Mana potion",
+            )
 
-        healingRecipe = Recipe(
-            name = "Healing Recipe",
-            potionId = 0,
-            description = "Restores health"
-        )
+        healingRecipe =
+            Recipe(
+                name = "Healing Recipe",
+                potionId = 0,
+                description = "Restores health",
+            )
 
-        manaRecipe = Recipe(
-            name = "Mana Recipe",
-            potionId = 1,
-            description = "Restores mana"
-        )
+        manaRecipe =
+            Recipe(
+                name = "Mana Recipe",
+                potionId = 1,
+                description = "Restores mana",
+            )
     }
 
     @AfterTest
@@ -202,11 +214,12 @@ class PersistenceTest {
         val loadedPotionAPI =
             PotionAPI(JSONSerializer(potionFile))
 
-        val loadedRecipeAPI = RecipeAPI(
-            loadedIngredientAPI,
-            loadedPotionAPI,
-            JSONSerializer(recipeFile)
-        )
+        val loadedRecipeAPI =
+            RecipeAPI(
+                loadedIngredientAPI,
+                loadedPotionAPI,
+                JSONSerializer(recipeFile),
+            )
 
         loadedIngredientAPI.load()
         loadedPotionAPI.load()
@@ -260,11 +273,12 @@ class PersistenceTest {
 
         recipeAPI.store()
 
-        val loadedAPI = RecipeAPI(
-            ingredientAPI,
-            potionAPI,
-            JSONSerializer(recipeFile)
-        )
+        val loadedAPI =
+            RecipeAPI(
+                ingredientAPI,
+                potionAPI,
+                JSONSerializer(recipeFile),
+            )
 
         loadedAPI.load()
 

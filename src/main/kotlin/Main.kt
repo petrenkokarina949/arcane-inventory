@@ -1,13 +1,13 @@
 package ie.setu
 
-import ie.setu.menus.runIngredientMenu
-import ie.setu.menus.runPotionMenu
-import ie.setu.menus.runRecipeMenu
-import ie.setu.menus.runInventoryMenu
-import ie.setu.menus.runReportsMenu
 import ie.setu.ApplicationContext.ingredientAPI
 import ie.setu.ApplicationContext.potionAPI
 import ie.setu.ApplicationContext.recipeAPI
+import ie.setu.menus.runIngredientMenu
+import ie.setu.menus.runInventoryMenu
+import ie.setu.menus.runPotionMenu
+import ie.setu.menus.runRecipeMenu
+import ie.setu.menus.runReportsMenu
 
 fun main() {
     var option: Int
@@ -32,7 +32,8 @@ fun main() {
 }
 
 fun mainMenu() {
-    println("""
+    println(
+        """
         ==============================
               ARCANE INVENTORY
         ==============================
@@ -46,7 +47,8 @@ fun mainMenu() {
 
         0. Exit
         ==============================
-    """.trimIndent())
+        """.trimIndent(),
+    )
 }
 
 private fun saveData() {

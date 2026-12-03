@@ -7,10 +7,14 @@ import ie.setu.models.Ingredient
 import ie.setu.models.Potion
 import ie.setu.models.Recipe
 import ie.setu.models.RecipeIngredient
-import kotlin.test.*
+import kotlin.test.BeforeTest
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class RecipeAPITest {
-
     private lateinit var ingredientAPI: IngredientAPI
     private lateinit var potionAPI: PotionAPI
     private lateinit var recipeAPI: RecipeAPI
@@ -31,8 +35,8 @@ class RecipeAPITest {
                 rarity = "Common",
                 quantity = 10,
                 price = 5.50,
-                description = "Magical herb"
-            )
+                description = "Magical herb",
+            ),
         )
 
         ingredientAPI.add(
@@ -42,8 +46,8 @@ class RecipeAPITest {
                 rarity = "Rare",
                 quantity = 5,
                 price = 25.00,
-                description = "Magical crystal"
-            )
+                description = "Magical crystal",
+            ),
         )
 
         potionAPI.add(
@@ -54,8 +58,8 @@ class RecipeAPITest {
                 effect = "Restores health",
                 quantity = 0,
                 price = 30.00,
-                description = "Healing potion"
-            )
+                description = "Healing potion",
+            ),
         )
 
         potionAPI.add(
@@ -66,21 +70,23 @@ class RecipeAPITest {
                 effect = "Restores mana",
                 quantity = 0,
                 price = 40.00,
-                description = "Mana potion"
+                description = "Mana potion",
+            ),
+        )
+
+        healingRecipe =
+            Recipe(
+                name = "Healing Recipe",
+                potionId = 0,
+                description = "Restores health",
             )
-        )
 
-        healingRecipe = Recipe(
-            name = "Healing Recipe",
-            potionId = 0,
-            description = "Restores health"
-        )
-
-        manaRecipe = Recipe(
-            name = "Mana Recipe",
-            potionId = 1,
-            description = "Restores mana"
-        )
+        manaRecipe =
+            Recipe(
+                name = "Mana Recipe",
+                potionId = 1,
+                description = "Restores mana",
+            )
     }
 
     @Test
@@ -108,7 +114,7 @@ class RecipeAPITest {
     @Test
     fun addRecipeWithInvalidIngredientId() {
         healingRecipe.ingredients.add(
-            RecipeIngredient(999, 2)
+            RecipeIngredient(999, 2),
         )
 
         assertFalse(recipeAPI.add(healingRecipe))
@@ -117,7 +123,7 @@ class RecipeAPITest {
     @Test
     fun addRecipeWithInvalidIngredientQuantity() {
         healingRecipe.ingredients.add(
-            RecipeIngredient(0, 0)
+            RecipeIngredient(0, 0),
         )
 
         assertFalse(recipeAPI.add(healingRecipe))
@@ -126,10 +132,10 @@ class RecipeAPITest {
     @Test
     fun addRecipeWithDuplicateIngredients() {
         healingRecipe.ingredients.add(
-            RecipeIngredient(0, 2)
+            RecipeIngredient(0, 2),
         )
         healingRecipe.ingredients.add(
-            RecipeIngredient(0, 3)
+            RecipeIngredient(0, 3),
         )
 
         assertFalse(recipeAPI.add(healingRecipe))
@@ -148,7 +154,7 @@ class RecipeAPITest {
     fun listRecipesWhenEmpty() {
         assertEquals(
             "No recipes stored",
-            recipeAPI.listAllRecipes()
+            recipeAPI.listAllRecipes(),
         )
     }
 
@@ -179,7 +185,7 @@ class RecipeAPITest {
 
         assertEquals(
             healingRecipe,
-            recipeAPI.findRecipe(0)
+            recipeAPI.findRecipe(0),
         )
         assertTrue(recipeAPI.isValidId(0))
     }
@@ -216,7 +222,7 @@ class RecipeAPITest {
 
         assertEquals(
             "No matching recipes found",
-            recipeAPI.searchByName("Poison")
+            recipeAPI.searchByName("Poison"),
         )
     }
 
@@ -225,11 +231,12 @@ class RecipeAPITest {
         recipeAPI.add(healingRecipe)
         recipeAPI.addIngredient(0, 0, 3)
 
-        val updatedRecipe = Recipe(
-            name = "Advanced Healing Recipe",
-            potionId = 1,
-            description = "Updated description"
-        )
+        val updatedRecipe =
+            Recipe(
+                name = "Advanced Healing Recipe",
+                potionId = 1,
+                description = "Updated description",
+            )
 
         assertTrue(recipeAPI.update(0, updatedRecipe))
 
@@ -251,16 +258,17 @@ class RecipeAPITest {
     fun updateRecipeWithInvalidData() {
         recipeAPI.add(healingRecipe)
 
-        val invalidRecipe = Recipe(
-            name = "",
-            potionId = 0,
-            description = "Invalid recipe"
-        )
+        val invalidRecipe =
+            Recipe(
+                name = "",
+                potionId = 0,
+                description = "Invalid recipe",
+            )
 
         assertFalse(recipeAPI.update(0, invalidRecipe))
         assertEquals(
             "Healing Recipe",
-            recipeAPI.findRecipe(0)?.name
+            recipeAPI.findRecipe(0)?.name,
         )
     }
 
@@ -326,7 +334,7 @@ class RecipeAPITest {
         recipeAPI.addIngredient(0, 0, 3)
 
         assertTrue(
-            recipeAPI.updateIngredientQuantity(0, 0, 5)
+            recipeAPI.updateIngredientQuantity(0, 0, 5),
         )
 
         assertEquals(5, healingRecipe.ingredients[0].quantity)
@@ -338,7 +346,7 @@ class RecipeAPITest {
         recipeAPI.addIngredient(0, 0, 3)
 
         assertFalse(
-            recipeAPI.updateIngredientQuantity(0, 0, -5)
+            recipeAPI.updateIngredientQuantity(0, 0, -5),
         )
 
         assertEquals(3, healingRecipe.ingredients[0].quantity)
@@ -349,7 +357,7 @@ class RecipeAPITest {
         recipeAPI.add(healingRecipe)
 
         assertFalse(
-            recipeAPI.updateIngredientQuantity(0, 999, 5)
+            recipeAPI.updateIngredientQuantity(0, 999, 5),
         )
     }
 
@@ -406,12 +414,12 @@ class RecipeAPITest {
 
         assertEquals(
             10,
-            ingredientAPI.findIngredient(0)?.quantity
+            ingredientAPI.findIngredient(0)?.quantity,
         )
 
         assertEquals(
             0,
-            potionAPI.findPotion(0)?.quantity
+            potionAPI.findPotion(0)?.quantity,
         )
     }
 }

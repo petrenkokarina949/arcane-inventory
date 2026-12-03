@@ -1,13 +1,11 @@
 package ie.setu.menus
 
-
-import ie.setu.models.Recipe
-import ie.setu.utils.readName
-import ie.setu.utils.isValidRecipeQuantity
 import ie.setu.ApplicationContext.ingredientAPI
 import ie.setu.ApplicationContext.potionAPI
 import ie.setu.ApplicationContext.recipeAPI
-
+import ie.setu.models.Recipe
+import ie.setu.utils.isValidRecipeQuantity
+import ie.setu.utils.readName
 
 fun runRecipeMenu() {
     var option: Int
@@ -35,7 +33,8 @@ fun runRecipeMenu() {
 }
 
 private fun recipeMenu() {
-    println("""
+    println(
+        """
         ==============================
              RECIPE MANAGEMENT
         ==============================
@@ -52,11 +51,11 @@ private fun recipeMenu() {
 
         0. Back to Main Menu
         ==============================
-    """.trimIndent())
+        """.trimIndent(),
+    )
 }
 
 private fun readRecipeDetails(): Recipe? {
-
     if (potionAPI.numberOfPotions() == 0) {
         println("Add a potion before creating a recipe.")
         return null
@@ -81,7 +80,7 @@ private fun readRecipeDetails(): Recipe? {
     return Recipe(
         name = name,
         potionId = potionId,
-        description = description
+        description = description,
     )
 }
 
@@ -118,7 +117,6 @@ private fun searchRecipes() {
 }
 
 private fun selectRecipe(): Recipe? {
-
     if (recipeAPI.numberOfRecipes() == 0) {
         println("No recipes stored.")
         return null
@@ -176,35 +174,36 @@ private fun viewRecipeDetails() {
 
     val potion = potionAPI.findPotion(recipe.potionId)
 
-    println("""
+    println(
+        """
         ==============================
         ID: ${recipe.id}
         Name: ${recipe.name}
         Potion: ${potion?.name ?: "Potion not found"}
         Description: ${recipe.description}
         ==============================
-    """.trimIndent())
+        """.trimIndent(),
+    )
 
     printRecipeIngredients(recipe)
 }
 
 private fun printRecipeIngredients(recipe: Recipe) {
-
     println("Required ingredients:")
 
     if (recipe.ingredients.isEmpty()) {
         println("No ingredients added.")
     } else {
         for (recipeIngredient in recipe.ingredients) {
-
-            val ingredient = ingredientAPI.findIngredient(
-                recipeIngredient.ingredientId
-            )
+            val ingredient =
+                ingredientAPI.findIngredient(
+                    recipeIngredient.ingredientId,
+                )
 
             println(
                 "ID: ${recipeIngredient.ingredientId} | " +
-                        "${ingredient?.name ?: "Ingredient not found"} | " +
-                        "Required quantity: ${recipeIngredient.quantity}"
+                    "${ingredient?.name ?: "Ingredient not found"} | " +
+                    "Required quantity: ${recipeIngredient.quantity}",
             )
         }
     }
@@ -274,8 +273,11 @@ private fun updateRecipeIngredient() {
     }
 
     if (recipeAPI.updateIngredientQuantity(
-            recipe.id, ingredientId, quantity
-        )) {
+            recipe.id,
+            ingredientId,
+            quantity,
+        )
+    ) {
         println("Ingredient quantity updated successfully.")
     } else {
         println("Ingredient not found in recipe.")

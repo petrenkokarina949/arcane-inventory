@@ -1,24 +1,27 @@
 package ie.setu.controllers
 
 import ie.setu.models.Potion
+import ie.setu.persistence.Serializer
 import ie.setu.utils.formatPrice
 import ie.setu.utils.isValidPotion
-import ie.setu.persistence.Serializer
 
-class PotionAPI(private val serializer: Serializer? = null) {
-
+/**
+ * Manages potions, including CRUD operations,
+ * searching, filtering and inventory reports.
+ */
+class PotionAPI(
+    private val serializer: Serializer? = null,
+) {
     private var potions = ArrayList<Potion>()
     private var lastId = 0
 
-    private fun getId(): Int {
-        return lastId++
-    }
-    private fun formatPotion(potion: Potion): String {
-        return "${potion.id}: ${potion.name} | " +
-                "${potion.category} | ${potion.rarity} | " +
-                "Quantity: ${potion.quantity} | " +
-                "Price: ${formatPrice(potion.price)}"
-    }
+    private fun getId(): Int = lastId++
+
+    private fun formatPotion(potion: Potion): String =
+        "${potion.id}: ${potion.name} | " +
+            "${potion.category} | ${potion.rarity} | " +
+            "Quantity: ${potion.quantity} | " +
+            "Price: ${formatPrice(potion.price)}"
 
     fun add(potion: Potion): Boolean {
         if (!isValidPotion(potion)) {
@@ -28,29 +31,25 @@ class PotionAPI(private val serializer: Serializer? = null) {
         return potions.add(potion)
     }
 
-    fun numberOfPotions(): Int {
-        return potions.size
-    }
+    fun numberOfPotions(): Int = potions.size
 
-    fun listAllPotions(): String {
-        return if (potions.isEmpty()) {
+    fun listAllPotions(): String =
+        if (potions.isEmpty()) {
             "No potions stored"
         } else {
             potions.joinToString("\n") { potion ->
                 formatPotion(potion)
             }
         }
-    }
 
-    fun findPotion(id: Int): Potion? {
-        return potions.find { potion -> potion.id == id }
-    }
+    fun findPotion(id: Int): Potion? = potions.find { potion -> potion.id == id }
 
-    fun isValidId(id: Int): Boolean {
-        return potions.any { potion -> potion.id == id }
-    }
+    fun isValidId(id: Int): Boolean = potions.any { potion -> potion.id == id }
 
-    fun update(id: Int, potion: Potion): Boolean {
+    fun update(
+        id: Int,
+        potion: Potion,
+    ): Boolean {
         if (!isValidPotion(potion)) {
             return false
         }
@@ -70,17 +69,16 @@ class PotionAPI(private val serializer: Serializer? = null) {
         return false
     }
 
-    fun delete(id: Int): Boolean {
-        return potions.removeIf { potion -> potion.id == id }
-    }
+    fun delete(id: Int): Boolean = potions.removeIf { potion -> potion.id == id }
 
-    fun searchByName(searchString: String): String {
-        return potions.filter { potion ->
-            potion.name.contains(searchString, ignoreCase = true)
-        }.joinToString("\n") { potion ->
-            formatPotion(potion)
-        }.ifEmpty { "No matching potions found" }
-    }
+    fun searchByName(searchString: String): String =
+        potions
+            .filter { potion ->
+                potion.name.contains(searchString, ignoreCase = true)
+            }.joinToString("\n") { potion ->
+                formatPotion(potion)
+            }.ifEmpty { "No matching potions found" }
+
     fun store() {
         serializer?.write(potions)
     }
@@ -90,50 +88,60 @@ class PotionAPI(private val serializer: Serializer? = null) {
             val loadedPotions =
                 serializer.read(Array<Potion>::class.java)
 
-            require(loadedPotions.all { potion ->
-                isValidPotion(potion) &&
+            require(
+                loadedPotions.all { potion ->
+                    isValidPotion(potion) &&
                         potion.id >= 0 &&
                         potion.id < Int.MAX_VALUE
-            }) { "Invalid potion data." }
+                },
+            ) { "Invalid potion data." }
 
-            require(loadedPotions.distinctBy { potion ->
-                potion.id
-            }.size == loadedPotions.size) {
+            require(
+                loadedPotions
+                    .distinctBy { potion ->
+                        potion.id
+                    }.size == loadedPotions.size,
+            ) {
                 "Duplicate potion IDs."
             }
 
             potions = loadedPotions.toCollection(ArrayList())
 
-            lastId = (potions.maxOfOrNull { potion ->
-                potion.id
-            } ?: -1) + 1
+            lastId = (
+                potions.maxOfOrNull { potion ->
+                    potion.id
+                } ?: -1
+            ) + 1
         }
     }
-    fun filterByCategory(category: String): String {
-        return potions.filter { potion ->
-            potion.category.equals(category, ignoreCase = true)
-        }.joinToString("\n") { potion ->
-            formatPotion(potion)
-        }.ifEmpty { "No potions found in this category" }
-    }
-    fun filterByRarity(rarity: String): String {
-        return potions.filter { potion ->
-            potion.rarity.equals(rarity, ignoreCase = true)
-        }.joinToString("\n") { potion ->
-            formatPotion(potion)
-        }.ifEmpty { "No potions found with this rarity" }
-    }
-    fun listLowStockPotions(threshold: Int): String {
-        return potions.filter { potion ->
-            potion.quantity <= threshold
-        }.joinToString("\n") { potion ->
-            "${potion.id}: ${potion.name} | " +
+
+    fun filterByCategory(category: String): String =
+        potions
+            .filter { potion ->
+                potion.category.equals(category, ignoreCase = true)
+            }.joinToString("\n") { potion ->
+                formatPotion(potion)
+            }.ifEmpty { "No potions found in this category" }
+
+    fun filterByRarity(rarity: String): String =
+        potions
+            .filter { potion ->
+                potion.rarity.equals(rarity, ignoreCase = true)
+            }.joinToString("\n") { potion ->
+                formatPotion(potion)
+            }.ifEmpty { "No potions found with this rarity" }
+
+    fun listLowStockPotions(threshold: Int): String =
+        potions
+            .filter { potion ->
+                potion.quantity <= threshold
+            }.joinToString("\n") { potion ->
+                "${potion.id}: ${potion.name} | " +
                     "Quantity: ${potion.quantity}"
-        }.ifEmpty { "No low stock potions found" }
-    }
-    fun totalInventoryValue(): Double {
-        return potions.sumOf { potion ->
+            }.ifEmpty { "No low stock potions found" }
+
+    fun totalInventoryValue(): Double =
+        potions.sumOf { potion ->
             potion.quantity * potion.price
         }
-    }
 }

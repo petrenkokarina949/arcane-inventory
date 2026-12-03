@@ -1,10 +1,10 @@
 package ie.setu.menus
 
-import ie.setu.utils.formatPrice
-import ie.setu.utils.readQuantity
+import ie.setu.ApplicationContext.craftingService
 import ie.setu.ApplicationContext.ingredientAPI
 import ie.setu.ApplicationContext.potionAPI
-import ie.setu.ApplicationContext.craftingService
+import ie.setu.utils.formatPrice
+import ie.setu.utils.readQuantity
 
 fun runReportsMenu() {
     var option: Int
@@ -26,7 +26,8 @@ fun runReportsMenu() {
 }
 
 private fun reportsMenu() {
-    println("""
+    println(
+        """
         ==============================
                    REPORTS
         ==============================
@@ -36,7 +37,8 @@ private fun reportsMenu() {
 
         0. Back to Main Menu
         ==============================
-    """.trimIndent())
+        """.trimIndent(),
+    )
 }
 
 private fun lowStockReport() {
@@ -52,6 +54,7 @@ private fun lowStockReport() {
     println("----- LOW STOCK POTIONS -----")
     println(potionAPI.listLowStockPotions(threshold))
 }
+
 private fun inventoryValueReport() {
     println("========== INVENTORY VALUE REPORT ==========")
 
@@ -64,6 +67,7 @@ private fun inventoryValueReport() {
     println("--------------------------------------------")
     println("Total inventory value: ${formatPrice(totalValue)}")
 }
+
 private fun craftablePotionsReport() {
     println("========== CRAFTABLE POTIONS REPORT ==========")
 

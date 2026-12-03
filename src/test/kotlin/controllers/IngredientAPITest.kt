@@ -2,10 +2,15 @@ package controllers
 
 import ie.setu.controllers.IngredientAPI
 import ie.setu.models.Ingredient
-import kotlin.test.*
+import kotlin.test.BeforeTest
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class IngredientAPITest {
-
     private lateinit var ingredientAPI: IngredientAPI
     private lateinit var moonHerb: Ingredient
     private lateinit var magicCrystal: Ingredient
@@ -14,23 +19,25 @@ class IngredientAPITest {
     fun setup() {
         ingredientAPI = IngredientAPI()
 
-        moonHerb = Ingredient(
-            name = "Moon Herb",
-            category = "Herb",
-            rarity = "Common",
-            quantity = 10,
-            price = 5.50,
-            description = "A magical healing herb"
-        )
+        moonHerb =
+            Ingredient(
+                name = "Moon Herb",
+                category = "Herb",
+                rarity = "Common",
+                quantity = 10,
+                price = 5.50,
+                description = "A magical healing herb",
+            )
 
-        magicCrystal = Ingredient(
-            name = "Magic Crystal",
-            category = "Mineral",
-            rarity = "Rare",
-            quantity = 5,
-            price = 25.00,
-            description = "Contains magical energy"
-        )
+        magicCrystal =
+            Ingredient(
+                name = "Magic Crystal",
+                category = "Mineral",
+                rarity = "Rare",
+                quantity = 5,
+                price = 25.00,
+                description = "Contains magical energy",
+            )
     }
 
     // ADD TESTS
@@ -64,7 +71,7 @@ class IngredientAPITest {
     fun listEmptyIngredients() {
         assertEquals(
             "No ingredients stored",
-            ingredientAPI.listAllIngredients()
+            ingredientAPI.listAllIngredients(),
         )
     }
 
@@ -97,7 +104,7 @@ class IngredientAPITest {
 
         assertEquals(
             moonHerb,
-            ingredientAPI.findIngredient(moonHerb.id)
+            ingredientAPI.findIngredient(moonHerb.id),
         )
         assertTrue(ingredientAPI.isValidId(moonHerb.id))
     }
@@ -134,7 +141,7 @@ class IngredientAPITest {
 
         assertEquals(
             "No matching ingredients found",
-            ingredientAPI.searchByName("Dragon")
+            ingredientAPI.searchByName("Dragon"),
         )
     }
 
@@ -144,19 +151,20 @@ class IngredientAPITest {
     fun updateExistingIngredient() {
         ingredientAPI.add(moonHerb)
 
-        val updatedIngredient = Ingredient(
-            name = "Moon Essence",
-            category = "Magical Essence",
-            rarity = "Epic",
-            quantity = 20,
-            price = 15.00,
-            description = "A powerful magical essence"
-        )
+        val updatedIngredient =
+            Ingredient(
+                name = "Moon Essence",
+                category = "Magical Essence",
+                rarity = "Epic",
+                quantity = 20,
+                price = 15.00,
+                description = "A powerful magical essence",
+            )
 
         val id = moonHerb.id
 
         assertTrue(
-            ingredientAPI.update(id, updatedIngredient)
+            ingredientAPI.update(id, updatedIngredient),
         )
 
         val result = ingredientAPI.findIngredient(id)
@@ -174,7 +182,7 @@ class IngredientAPITest {
     @Test
     fun updateNonExistingIngredient() {
         assertFalse(
-            ingredientAPI.update(99, magicCrystal)
+            ingredientAPI.update(99, magicCrystal),
         )
     }
 
@@ -185,7 +193,7 @@ class IngredientAPITest {
         magicCrystal.price = -10.0
 
         assertFalse(
-            ingredientAPI.update(moonHerb.id, magicCrystal)
+            ingredientAPI.update(moonHerb.id, magicCrystal),
         )
 
         val result = ingredientAPI.findIngredient(moonHerb.id)
