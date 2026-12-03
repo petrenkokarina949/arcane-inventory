@@ -45,3 +45,23 @@ tasks.jar {
         },
     )
 }
+tasks.register<Copy>("generateProjectReport") {
+    group = "documentation"
+    description = "Collects project reports and executable JAR"
+
+    dependsOn("build", "jacocoTestReport", "dokkaGenerate")
+
+    from(layout.buildDirectory.dir("reports")) {
+        into("reports")
+    }
+
+    from(layout.buildDirectory.dir("dokka")) {
+        into("documentation")
+    }
+
+    from(layout.buildDirectory.dir("libs")) {
+        into("application")
+    }
+
+    into(layout.buildDirectory.dir("project-report"))
+}
