@@ -121,3 +121,10 @@ The project was developed using GitHub Issues, feature branches, commits and pul
 ## Development Status
 
 The core application features have been implemented and tested. The project is ready for final release preparation.
+
+## Project Documentation
+
+The API documentation is generated using Dokka and automatically
+published to GitHub Pages using GitHub Actions.
+
+[View API Documentation](https://petrenkokarina949.github.io/arcane-inventory/)
